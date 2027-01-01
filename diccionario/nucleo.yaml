@@ -1,0 +1,300 @@
+# Blood Clear — Diccionario vivo (Capa 1: Núcleo del lenguaje)
+# Validado contra anomalyco/blood commit c6994521 (Blood 0.0.30).
+# Regla: esta capa (~50-100 reglas) se carga siempre en la skill local.
+
+- id: core.package
+  blood: "Package { name: \"...\", ... }"
+  capa: nucleo
+  frase: "Declara el manifiesto de un paquete Blood: su nombre, dependencias o símbolos exportados."
+  efectos: []
+  riesgo: verde
+  ejemplo: "Package { name: \"words\", ffi: Ffi { symbols: [\"words_*\", \"@indirect\"] } }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.namespace
+  blood: "namespace <nombre>"
+  capa: nucleo
+  frase: "Agrupa las funciones y tipos de este fichero bajo un espacio de nombres."
+  efectos: []
+  riesgo: verde
+  ejemplo: "namespace stats"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.fn
+  blood: "fn <nombre>(<params>) -> <tipo> { ... }"
+  capa: nucleo
+  frase: "Define una función: qué datos recibe, qué hace y qué devuelve."
+  efectos: []
+  riesgo: verde
+  ejemplo: "fn count_above(x: f64, mut a: Above) { if x > a.limit { a.count += 1 } }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.pub
+  blood: "pub <declaracion>"
+  capa: nucleo
+  frase: "Hace visible esta función, tipo o constante fuera de su módulo."
+  efectos: []
+  riesgo: verde
+  ejemplo: "pub fn count(text: [u8]) -> u64 { split_words(text).len() }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.priv
+  blood: "priv <declaracion>"
+  capa: nucleo
+  frase: "Restringe esta función, servicio o capa al uso interno del propio módulo."
+  efectos: []
+  riesgo: verde
+  ejemplo: "priv fn split_words(text: [u8]) -> Vec<(u64, u64)>"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.needs
+  blood: "needs { <Servicio1>, <Servicio2> }"
+  capa: nucleo
+  frase: "Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse."
+  efectos: []
+  riesgo: verde
+  ejemplo: "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.fails
+  blood: "fails { <Error1>, <Error2> }"
+  capa: nucleo
+  frase: "Declara los errores tipados que esta función puede devolver si algo sale mal."
+  efectos: []
+  riesgo: verde
+  ejemplo: "fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.provide
+  blood: "provide { <Implementacion> } { ... }"
+  capa: nucleo
+  frase: "Inyecta una implementación concreta de uno o varios servicios para todo el bloque de código interior."
+  efectos: []
+  riesgo: verde
+  ejemplo: "provide { Stats } { let xs: Vec<f64> = [2.0, 8.0, 5.0] }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.extern_service
+  blood: "extern service <Nombre> { fn ... = \"<simbolo_c>\" }"
+  capa: nucleo
+  frase: "Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado."
+  efectos: [ffi]
+  riesgo: rojo
+  ejemplo: "extern service Stats { fn mean(xs: [f64]) -> f64 = \"stats_mean\" }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.layer
+  blood: "layer <Nombre>: <Servicio> { ... }"
+  capa: nucleo
+  frase: "Implementa un servicio tipado como una capa reutilizable que luego puede inyectarse con `provide`."
+  efectos: []
+  riesgo: verde
+  ejemplo: "priv layer Exchange.Gateway: http.server.Exchange { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.struct
+  blood: "struct <Nombre> { <campo>: <Tipo>, ... }"
+  capa: nucleo
+  frase: "Define una estructura de datos con campos con nombre y tipo fijo."
+  efectos: []
+  riesgo: verde
+  ejemplo: "struct Above { limit: f64, count: u64 }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.enum
+  blood: "enum <Nombre> { <Variante1>, <Variante2>(...) }"
+  capa: nucleo
+  frase: "Define un tipo con un conjunto cerrado de variantes posibles."
+  efectos: []
+  riesgo: verde
+  ejemplo: "enum Stop { Closed, Timeout }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.const
+  blood: "const <NOMBRE>: <Tipo> = <valor>"
+  capa: nucleo
+  frase: "Define un valor constante conocido en tiempo de compilación."
+  efectos: []
+  riesgo: verde
+  ejemplo: "const ROUTE_CHAT: u32 = 1"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.let
+  blood: "let <nombre> = <valor>"
+  capa: nucleo
+  frase: "Crea una variable local y le asigna un valor."
+  efectos: []
+  riesgo: verde
+  ejemplo: "let words = split_words(text)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.mut
+  blood: "mut <variable>"
+  capa: nucleo
+  frase: "Permite modificar el contenido de una variable o parámetro en memoria local."
+  efectos: []
+  riesgo: ambar
+  ejemplo: "fn tidy(text: [u8], mut out: [u8]) -> u64"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.move
+  blood: "move <valor>"
+  capa: nucleo
+  frase: "Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.sys.Net.close_quiet(move fd)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.if
+  blood: "if <condicion> { ... } else { ... }"
+  capa: nucleo
+  frase: "Ejecuta un bloque u otro según si se cumple una condición."
+  efectos: []
+  riesgo: verde
+  ejemplo: "if x > a.limit { a.count += 1 }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.if_is
+  blood: "if <valor> is <Patron> { ... }"
+  capa: nucleo
+  frase: "Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido."
+  efectos: []
+  riesgo: verde
+  ejemplo: "if move held is .Some(fd) { std.sys.Net.close_quiet(move fd) }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.for
+  blood: "for <elemento> in <secuencia> { ... }"
+  capa: nucleo
+  frase: "Recorre una lista o rango elemento a elemento repitiendo el bloque."
+  efectos: []
+  riesgo: verde
+  ejemplo: "for (start, end) in words { letters += end - start }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.try_qmark
+  blood: "try { ... } / <expr>?"
+  capa: nucleo
+  frase: "Propaga o captura errores tipados (`fails`) sin ocultarlos."
+  efectos: []
+  riesgo: verde
+  ejemplo: "let request = upstream_request(upstream, meta.route_id, req)?"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.scope_fork
+  blood: "scope { let t = fork { ... } }"
+  capa: nucleo
+  frase: "Lanza tareas concurrentes estructuradas dentro de un ámbito que espera a que terminen."
+  efectos: [concurrencia]
+  riesgo: ambar
+  ejemplo: "scope { let workers = fork { pool.run() } }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.test
+  blood: "test \"<descripcion>\" { ... }"
+  capa: nucleo
+  frase: "Define una prueba automática verificable con `blood test`."
+  efectos: []
+  riesgo: verde
+  ejemplo: "test \"words are separated by any number of spaces\" { assert count(\"a b\") == 2 }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.assert
+  blood: "assert <condicion>"
+  capa: nucleo
+  frase: "Verifica que una condición sea cierta; si falla, detiene la prueba o ejecución."
+  efectos: []
+  riesgo: verde
+  ejemplo: "assert above_mean([]) == 0"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.attr_derive
+  blood: "@derive(<Rasgo>)"
+  capa: nucleo
+  frase: "Genera automáticamente en compilación implementaciones estándar (como `Copy`) para un tipo."
+  efectos: []
+  riesgo: verde
+  ejemplo: "@repr(C) @derive(Copy) struct Above { limit: f64, count: u64 }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.attr_repr_c
+  blood: "@repr(C)"
+  capa: nucleo
+  frase: "Fija la disposición exacta en memoria de una estructura para compatibilidad binaria con C."
+  efectos: [ffi]
+  riesgo: ambar
+  ejemplo: "@repr(C) struct Above { limit: f64, count: u64 }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.attr_export
+  blood: "@export(\"<simbolo>\")"
+  capa: nucleo
+  frase: "Exporta una función Blood con un nombre de símbolo C para que programas externos la llamen."
+  efectos: [ffi]
+  riesgo: ambar
+  ejemplo: "@export(\"words_count\") pub fn count(text: [u8]) -> u64"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: core.attr_indirect
+  blood: "@indirect"
+  capa: nucleo
+  frase: "Marca una función de servicio externo para llamarla a través de un puntero a función en C."
+  efectos: [ffi, inseguro]
+  riesgo: rojo
+  ejemplo: "@indirect fn word(f: u64, context: Option<std.ffi.MutPtr<()>>, word: [u8])"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente

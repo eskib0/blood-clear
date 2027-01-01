@@ -7,7 +7,7 @@ Cada entrada, en YAML, con estos campos exactos:
   blood: "fs.read_file(path)" # firma tal cual en Blood
   capa: libreria              # nucleo | libreria
   frase: "Lee un archivo entero y devuelve su contenido."
-  efectos: [disco-lectura]    # disco-lectura | disco-escritura | red | reloj | procesos | borrado; [] = función pura, sin efectos secundarios
+  efectos: [disco-lectura]    # disco-lectura | disco-escritura | red | reloj | procesos | borrado | consola | concurrencia | ffi | inseguro; [] = función pura, sin efectos secundarios
   riesgo: verde               # verde | ambar | rojo
   ejemplo: "let texto = fs.read_file(\"notas.txt\")"
   desde: "0.0.30"             # versión de Blood en la que apareció

@@ -1,0 +1,680 @@
+# Blood Clear — Diccionario vivo (Capa 2: Librería estándar y servicios)
+# Validado contra anomalyco/blood commit c6994521 (Blood 0.0.30).
+# Regla: se consulta de forma selectiva por módulo/efecto; nunca se vuelca entera al prompt.
+
+# --- Servicios y efectos del sistema (std.*) ---
+
+- id: std.Unsafe
+  blood: "provide { std.Unsafe }"
+  capa: libreria
+  frase: "Habilita operaciones sin garantías de seguridad de memoria (punteros crudos o llamadas FFI indirectas)."
+  efectos: [inseguro, ffi]
+  riesgo: rojo
+  ejemplo: "provide { std.Unsafe } { provide { Visitor } { ... } }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.Malformed
+  blood: "fails { std.Malformed }"
+  capa: libreria
+  frase: "Error tipado que indica que los datos de entrada están mal formados o no se pueden analizar."
+  efectos: []
+  riesgo: verde
+  ejemplo: "fn parse_host(raw: str) fails { std.Malformed }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Stdio
+  blood: "needs { std.sys.Stdio }"
+  capa: libreria
+  frase: "Permite leer o escribir texto en la entrada/salida estándar de la consola."
+  efectos: [consola]
+  riesgo: ambar
+  ejemplo: "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Stdio.write_out
+  blood: "std.sys.Stdio.write_out(texto)"
+  capa: libreria
+  frase: "Escribe texto en la salida estándar (consola)."
+  efectos: [consola]
+  riesgo: ambar
+  ejemplo: "std.sys.Stdio.write_out(\"mean ${Stats.mean(xs)}\\n\")?"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Stdio.eprintln
+  blood: "std.sys.Stdio.eprintln(texto)"
+  capa: libreria
+  frase: "Imprime una línea de texto en la salida estándar de errores (stderr)."
+  efectos: [consola]
+  riesgo: ambar
+  ejemplo: "std.sys.Stdio.eprintln(\"error de conexión\")"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.IoError
+  blood: "fails { std.sys.IoError }"
+  capa: libreria
+  frase: "Error tipado de entrada/salida del sistema operativo (consola, archivo o socket)."
+  efectos: []
+  riesgo: verde
+  ejemplo: "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net
+  blood: "needs { std.sys.Net }"
+  capa: libreria
+  frase: "Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes)."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "fn probe() needs { std.sys.Net } fails { Stop }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.socket
+  blood: "std.sys.Net.socket(...)"
+  capa: libreria
+  frase: "Abre un nuevo socket de red en el sistema operativo."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "let fd = std.sys.Net.socket(...)?"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.listen
+  blood: "std.sys.Net.listen(...)"
+  capa: libreria
+  frase: "Pone un socket a escuchar conexiones de red entrantes en un puerto."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "let listener = std.sys.Net.listen(addr)?"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.accept_nonblocking
+  blood: "std.sys.Net.accept_nonblocking(fd)"
+  capa: libreria
+  frase: "Acepta una conexión de red entrante sin bloquear el hilo actual."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "std.sys.Net.accept_nonblocking(listener)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.connect_start
+  blood: "std.sys.Net.connect_start(fd, addr)"
+  capa: libreria
+  frase: "Inicia una conexión de red saliente hacia una dirección remota."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "std.sys.Net.connect_start(fd, addr)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.connect_finish
+  blood: "std.sys.Net.connect_finish(fd)"
+  capa: libreria
+  frase: "Completa y verifica el establecimiento de una conexión de red asíncrona."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "std.sys.Net.connect_finish(fd)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.send_from
+  blood: "std.sys.Net.send_from(fd, buf)"
+  capa: libreria
+  frase: "Envía bytes por un socket de red."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "std.sys.Net.send_from(fd, payload)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.recv_upto
+  blood: "std.sys.Net.recv_upto(fd, mut buf)"
+  capa: libreria
+  frase: "Recibe bytes desde un socket de red y los guarda en un búfer."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "std.sys.Net.recv_upto(fd, mut buf)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.set_nonblocking
+  blood: "std.sys.Net.set_nonblocking(fd)"
+  capa: libreria
+  frase: "Configura un socket de red en modo no bloqueante."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "std.sys.Net.set_nonblocking(fd)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.local_port
+  blood: "std.sys.Net.local_port(fd)"
+  capa: libreria
+  frase: "Consulta el puerto local asignado a un socket de red."
+  efectos: [red]
+  riesgo: verde
+  ejemplo: "let port = std.sys.Net.local_port(listener)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Net.close_quiet
+  blood: "std.sys.Net.close_quiet(move fd)"
+  capa: libreria
+  frase: "Cierra un descriptor de socket ignorando errores de cierre."
+  efectos: [red]
+  riesgo: ambar
+  ejemplo: "std.sys.Net.close_quiet(move fd)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Clock
+  blood: "needs { std.sys.Clock }"
+  capa: libreria
+  frase: "Permite consultar el reloj del sistema para medir tiempos o caducidades."
+  efectos: [reloj]
+  riesgo: verde
+  ejemplo: "fn run() needs { std.sys.Clock }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Clock.now
+  blood: "std.sys.Clock.now()"
+  capa: libreria
+  frase: "Lee el instante actual del reloj del sistema."
+  efectos: [reloj]
+  riesgo: verde
+  ejemplo: "let t0 = std.sys.Clock.now()"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Host
+  blood: "needs { std.sys.Host }"
+  capa: libreria
+  frase: "Permite resolver nombres de dominio (DNS) a direcciones IP a través del sistema."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "fn serve() needs { std.sys.Host, std.sys.Net }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Poll
+  blood: "needs { std.sys.Poll }"
+  capa: libreria
+  frase: "Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "fn reactor() needs { std.sys.Poll, std.sys.Net }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Poll.open
+  blood: "std.sys.Poll.open()"
+  capa: libreria
+  frase: "Crea una instancia de vigilancia de eventos de E/S (epoll/kqueue)."
+  efectos: [red]
+  riesgo: ambar
+  ejemplo: "let poll = std.sys.Poll.open()?"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Poll.register_fd
+  blood: "std.sys.Poll.register_fd(poll, fd, token, interest)"
+  capa: libreria
+  frase: "Registra un descriptor de archivo o socket para vigilar eventos de lectura/escritura."
+  efectos: [red]
+  riesgo: ambar
+  ejemplo: "std.sys.Poll.register_fd(poll, fd, token, interest)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Poll.modify_fd
+  blood: "std.sys.Poll.modify_fd(poll, fd, token, interest)"
+  capa: libreria
+  frase: "Cambia los eventos vigilados para un socket ya registrado."
+  efectos: [red]
+  riesgo: ambar
+  ejemplo: "std.sys.Poll.modify_fd(poll, fd, token, interest)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Poll.deregister_fd
+  blood: "std.sys.Poll.deregister_fd(poll, fd)"
+  capa: libreria
+  frase: "Deja de vigilar eventos sobre un socket registrado."
+  efectos: [red]
+  riesgo: ambar
+  ejemplo: "std.sys.Poll.deregister_fd(poll, fd)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Poll.wait
+  blood: "std.sys.Poll.wait(poll, mut events, timeout)"
+  capa: libreria
+  frase: "Espera hasta que haya actividad de red/E/S o venza el tiempo límite."
+  efectos: [red, reloj]
+  riesgo: ambar
+  ejemplo: "std.sys.Poll.wait(poll, mut events, timeout)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Poll.close
+  blood: "std.sys.Poll.close(move poll)"
+  capa: libreria
+  frase: "Cierra y libera el descriptor del multiplexor de eventos."
+  efectos: [red]
+  riesgo: ambar
+  ejemplo: "std.sys.Poll.close(move poll)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.Random
+  blood: "needs { std.sys.Random }"
+  capa: libreria
+  frase: "Solicita bytes aleatorios del generador del sistema operativo."
+  efectos: []
+  riesgo: verde
+  ejemplo: "fn run() needs { std.sys.Random }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sys.TlsRoots
+  blood: "needs { std.sys.TlsRoots }"
+  capa: libreria
+  frase: "Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS."
+  efectos: [disco-lectura, red]
+  riesgo: verde
+  ejemplo: "fn run() needs { std.sys.TlsRoots, std.sys.Net }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.tasks.Tasks
+  blood: "needs { std.tasks.Tasks }"
+  capa: libreria
+  frase: "Usa el planificador de tareas concurrentes de Blood."
+  efectos: [concurrencia]
+  riesgo: ambar
+  ejemplo: "fn spawn_workers() needs { std.tasks.Tasks }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.tasks.Tasks.Live
+  blood: "provide { std.tasks.Tasks.Live }"
+  capa: libreria
+  frase: "Provee el ejecutor real de tareas concurrentes en hilos del sistema."
+  efectos: [concurrencia]
+  riesgo: ambar
+  ejemplo: "provide { std.tasks.Tasks.Live } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.tasks.Tasks.carrier_limit
+  blood: "std.tasks.Tasks.carrier_limit()"
+  capa: libreria
+  frase: "Consulta el número máximo de hilos portadores disponibles para tareas concurrentes."
+  efectos: [concurrencia]
+  riesgo: verde
+  ejemplo: "let limit = std.tasks.Tasks.carrier_limit()"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+# --- Utilidades puras y memoria (std.*, Vec.*) ---
+
+- id: std.slice.copy_bytes
+  blood: "std.slice.copy_bytes(mut dst, src)"
+  capa: libreria
+  frase: "Copia bytes desde un búfer origen hacia un búfer destino en memoria."
+  efectos: []
+  riesgo: ambar
+  ejemplo: "let _ = std.slice.copy_bytes(mut out, tidied)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.ffi.CFn.raw
+  blood: "std.ffi.CFn.raw(fn_ptr)"
+  capa: libreria
+  frase: "Extrae la dirección numérica cruda de un puntero a función C."
+  efectos: [ffi, inseguro]
+  riesgo: rojo
+  ejemplo: "Visitor.word(std.ffi.CFn.raw(visit), context, text[start..end])"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.mem.replace
+  blood: "std.mem.replace<T>(mut destino, nuevo)"
+  capa: libreria
+  frase: "Sustituye un valor en memoria por otro y devuelve el valor anterior."
+  efectos: []
+  riesgo: ambar
+  ejemplo: "std.mem.replace<Option<std.os.Fd>>(mut fds[slot], .None)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.bytes.Bytes.with_capacity
+  blood: "std.bytes.Bytes.with_capacity(n)"
+  capa: libreria
+  frase: "Reserva un búfer de bytes en memoria con capacidad inicial para `n` bytes."
+  efectos: []
+  riesgo: verde
+  ejemplo: "let buf = std.bytes.Bytes.with_capacity(1024)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.bytes.eq
+  blood: "std.bytes.eq(a, b)"
+  capa: libreria
+  frase: "Compara dos secuencias de bytes y devuelve si son idénticas."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.bytes.eq(a, b)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.bytes.find
+  blood: "std.bytes.find(pajar, aguja)"
+  capa: libreria
+  frase: "Busca una subsecuencia de bytes dentro de otra."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.bytes.find(buf, b\"\\r\\n\")"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.bytes.starts_with
+  blood: "std.bytes.starts_with(datos, prefijo)"
+  capa: libreria
+  frase: "Comprueba si una secuencia de bytes empieza por un prefijo dado."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.bytes.starts_with(line, b\"data:\")"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.bytes.to_str
+  blood: "std.bytes.to_str(datos)"
+  capa: libreria
+  frase: "Convierte bytes UTF-8 en una cadena de texto."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.bytes.to_str(slice)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.sync.Atomic.new
+  blood: "std.sync.Atomic.new(valor)"
+  capa: libreria
+  frase: "Crea una variable atómica segura para compartir entre tareas concurrentes."
+  efectos: [concurrencia]
+  riesgo: ambar
+  ejemplo: "let counter = std.sync.Atomic.new(0u64)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.num.max
+  blood: "std.num.max(a, b)"
+  capa: libreria
+  frase: "Devuelve el mayor de dos números."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.num.max(a, b)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.num.min
+  blood: "std.num.min(a, b)"
+  capa: libreria
+  frase: "Devuelve el menor de dos números."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.num.min(a, b)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: std.text.fmt_hex_u64
+  blood: "std.text.fmt_hex_u64(n)"
+  capa: libreria
+  frase: "Formatea un entero de 64 bits como texto hexadecimal."
+  efectos: []
+  riesgo: verde
+  ejemplo: "std.text.fmt_hex_u64(len)"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: Vec.new_linear
+  blood: "Vec.new_linear<T>()"
+  capa: libreria
+  frase: "Crea un vector vacío de recursos lineales (que deben cerrarse explícitamente)."
+  efectos: []
+  riesgo: verde
+  ejemplo: "let probes = Vec.new_linear<std.os.Fd>()"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: Vec.drain_with
+  blood: "Vec.drain_with<T>(move vec) { move item => ... }"
+  capa: libreria
+  frase: "Vacía un vector aplicando una acción de limpieza a cada elemento antes de liberarlo."
+  efectos: []
+  riesgo: ambar
+  ejemplo: "Vec.drain_with<std.os.Fd>(move probes) { move fd => std.sys.Net.close_quiet(move fd) }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+# --- Servicios y órdenes HTTP / TLS (http.*, tls.*) ---
+
+- id: http.InvalidHeader
+  blood: "fails { http.InvalidHeader }"
+  capa: libreria
+  frase: "Error tipado cuando una cabecera HTTP no cumple el formato válido."
+  efectos: []
+  riesgo: verde
+  ejemplo: "fn build() fails { http.InvalidHeader }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.RouteConflict
+  blood: "fails { http.RouteConflict }"
+  capa: libreria
+  frase: "Error tipado cuando dos rutas del servidor HTTP colisionan."
+  efectos: []
+  riesgo: verde
+  ejemplo: "fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.client.HostLookup
+  blood: "needs { http.client.HostLookup }"
+  capa: libreria
+  frase: "Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS)."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "fn upstream() needs { http.client.HostLookup }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.client.HostLookup.Dns
+  blood: "provide { http.client.HostLookup.Dns }"
+  capa: libreria
+  frase: "Provee resolución DNS real para el cliente HTTP."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "provide { http.client.HostLookup.Dns } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.client.HostLookup.Cached
+  blood: "provide { http.client.HostLookup.Cached(ttl_ns) }"
+  capa: libreria
+  frase: "Provee resolución DNS con caché temporal para evitar consultas repetidas."
+  efectos: [red, reloj]
+  riesgo: rojo
+  ejemplo: "provide { http.client.HostLookup.Cached(HOST_TTL_NS) } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.server.Exchange
+  blood: "layer <Nombre>: http.server.Exchange"
+  capa: libreria
+  frase: "Define la tabla de rutas y planes de manejo de cuerpo de un servidor HTTP."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "priv layer Exchange.Gateway: http.server.Exchange { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.server.WorkerHandler
+  blood: "layer <Nombre>: http.server.WorkerHandler"
+  capa: libreria
+  frase: "Define el manejador que procesa cada petición HTTP entrante en los hilos trabajadores."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "priv layer WorkerHandler.Gateway(upstream: str): http.server.WorkerHandler { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.server.BoundServer.bind
+  blood: "http.server.BoundServer.bind(addr)"
+  capa: libreria
+  frase: "Abre y vincula un servidor HTTP en una dirección y puerto de red."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "let server = http.server.BoundServer.bind(addr)?"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.server.PipeLane.Live
+  blood: "provide { http.server.PipeLane.Live(pipe) }"
+  capa: libreria
+  frase: "Activa el carril de streaming/reenvío en vivo para peticiones HTTP de larga duración."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "provide { http.server.PipeLane.Live(pipe) } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.server.WorkerLane.FromPool
+  blood: "provide { http.server.WorkerLane.FromPool(pool) }"
+  capa: libreria
+  frase: "Asigna un grupo de trabajadores para atender peticiones HTTP concurrentes."
+  efectos: [red, concurrencia]
+  riesgo: rojo
+  ejemplo: "provide { http.server.WorkerLane.FromPool(pool) } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.server.SseHub.None
+  blood: "provide { http.server.SseHub.None }"
+  capa: libreria
+  frase: "Desactiva el concentrador de eventos SSE (Server-Sent Events) en el servidor HTTP."
+  efectos: []
+  riesgo: verde
+  ejemplo: "provide { http.server.SseHub.None } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.server.Ticker.None
+  blood: "provide { http.server.Ticker.None }"
+  capa: libreria
+  frase: "Desactiva el temporizador periódico interno del servidor HTTP."
+  efectos: []
+  riesgo: verde
+  ejemplo: "provide { http.server.Ticker.None } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.ClientRequest.get
+  blood: "http.ClientRequest.get(url)"
+  capa: libreria
+  frase: "Construye una petición HTTP GET hacia una URL."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "http.ClientRequest.get(\"$origin/v1/stream\")"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: http.ClientRequest.post
+  blood: "http.ClientRequest.post(url)"
+  capa: libreria
+  frase: "Construye una petición HTTP POST para enviar datos a una URL."
+  efectos: [red]
+  riesgo: rojo
+  ejemplo: "http.ClientRequest.post(\"$origin/v1/chat/completions\")"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente
+
+- id: tls.Disabled
+  blood: "provide { tls.Disabled }"
+  capa: libreria
+  frase: "Desactiva el cifrado TLS en el servidor HTTP (tráfico en claro, solo recomendable en local/pruebas)."
+  efectos: [red, inseguro]
+  riesgo: rojo
+  ejemplo: "provide { tls.Disabled, Exchange.Gateway } { ... }"
+  desde: "0.0.30"
+  commit: "c6994521"
+  estado: vigente

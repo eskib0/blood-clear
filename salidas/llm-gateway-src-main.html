@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Clear — ejemplos/llm-gateway/src/main.blood</title>
+<style>
+    :root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+            --verde:#2ea043; --ambar:#d29922; --rojo:#f85149; --accent:#58a6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--bg); color:var(--text);
+           font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; max-width:1120px; margin-inline:auto; }
+    h1,h2,h3 { margin:0 0 12px; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#1f2630; padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+    .meta { display:flex; flex-wrap:wrap; gap:14px; color:var(--muted); font-size:0.92em; margin-bottom:10px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:0.82em; }
+    .badge-verde { background:rgba(46,160,67,.18); color:#56d364; border:1px solid rgba(46,160,67,.45); }
+    .badge-ambar { background:rgba(210,153,34,.18); color:#e3b341; border:1px solid rgba(210,153,34,.45); }
+    .badge-rojo { background:rgba(248,81,73,.18); color:#ff7b72; border:1px solid rgba(248,81,73,.45); }
+    .badge-none { background:#21262d; color:var(--muted); border:1px solid var(--border); }
+    details.fn { background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+    details.fn > summary { cursor:pointer; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; list-style:none; }
+    details.fn > summary::-webkit-details-marker { display:none; }
+    details.fn[open] > summary { border-bottom:1px solid var(--border); }
+    .fn-body { padding:14px 16px; }
+    .fn-summary-text { color:var(--muted); font-size:0.9em; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.9em; }
+    th,td { border-top:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .untranslated { color:#ff7b72; font-weight:600; }
+    ul { margin:6px 0 10px 20px; padding:0; }
+    </style>
+</head>
+<body>
+<header class="card">
+<h1>Blood Clear — <code>ejemplos/llm-gateway/src/main.blood</code></h1>
+<div class="meta">
+<span><strong>Namespace:</strong> <code>llm_gateway</code></span>
+<span><strong>Commit Blood:</strong> <code>c69945215f9fbb186d4158ba7a0a7e5def9183d8</code></span>
+</div>
+<p><strong>Resumen:</strong> 37 función(es), 0 servicio(s) externo(s) · Efectos: <code>Stop, std.sys.Net, http.server.Exchange, http.RouteConflict, http.server.WorkerHandler, http.InvalidHeader, std.Malformed, std.tasks.Tasks, http.client.HostLookup, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.TlsRoots, http.server.SseHub.None, WorkerHandler.Gateway, http.server.WorkerLane.FromPool, tls.Disabled, Exchange.Gateway, http.server.Ticker.None, http.server.PipeLane.Live, std.sys.IoError, std.sys.Stdio, http.client.HostLookup.Cached, std.sys.Host, http.client.HostLookup.Dns, std.tasks.Tasks.Live</code> · Riesgo máximo: <span class="badge badge-rojo">🔴 ROJO</span></p>
+</header>
+<section>
+<h2>Funciones</h2>
+<details class="fn" id="llm_gateway-ceil_div-l59">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>ceil_div</code> <span class="fn-summary-text">(L59–L59) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>a: u64</code>, <code>b: u64</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong> ninguna llamada</p>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>59</td><td><code>priv fn ceil_div(a: u64, b: u64) -&gt; u64 requires a &gt; 0 &amp;&amp; b &gt; 0 { 1 + (a - 1) / b }</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-plan_from-l61">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>plan_from</code> <span class="fn-summary-text">(L61–L85) · fails:Stop</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>args: Cli</code> · <strong>Qué devuelve:</strong> <code>Plan</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><a href="#llm_gateway-ceil_div-l59"><code>ceil_div</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+<li><code>std.num.min</code> <span class="badge badge-verde">🟢 VERDE</span> — Devuelve el menor de dos números.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>61</td><td><code>priv fn plan_from(args: Cli) -&gt; Plan fails { Stop } {</code></td><td>Declara los errores tipados que esta función puede devolver si algo sale mal. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>62</td><td><code>    let duration = args.duration_ms</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>63</td><td><code>    if duration == 0 || duration &gt; MAX_DURATION_MS {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>64</td><td><code>        fail Stop { message: &quot;--duration-ms must be 1 to $MAX_DURATION_MS, got $duration&quot; }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>65</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>66</td><td><code>    if (args.chunks ?? 1) == 0 || (args.interval_ms ?? 1) == 0 {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>67</td><td><code>        fail Stop { message: &quot;--chunks and --interval-ms must be at least 1&quot; }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>68</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>69</td><td><code>    let (chunks, interval_ms): (u64, u64) = match (args.chunks, args.interval_ms) {</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>70</td><td><code>        (.Some(k), .Some(ms)) =&gt; (k, ms),</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>71</td><td><code>        (.Some(k), .None) =&gt; (k, ceil_div(duration, k)),</code></td><td>Llama a `ceil_div` (definida en este fichero).</td></tr>
+<tr><td>72</td><td><code>        (.None, .Some(ms)) =&gt; (ceil_div(duration, ms), ms),</code></td><td>Llama a `ceil_div` (definida en este fichero).</td></tr>
+<tr><td>73</td><td><code>        (.None, .None) =&gt; {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>74</td><td><code>            let ms = std.num.min(DEFAULT_INTERVAL_MS, duration)</code></td><td>`std.num.min`: Devuelve el menor de dos números. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>75</td><td><code>            (ceil_div(duration, ms), ms)</code></td><td>Llama a `ceil_div` (definida en este fichero).</td></tr>
+<tr><td>76</td><td><code>        },</code></td><td>—</td></tr>
+<tr><td>77</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>78</td><td><code>    if interval_ms &gt; MAX_INTERVAL_MS {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>79</td><td><code>        fail Stop { message: &quot;tokens would be $interval_ms ms apart, above the $MAX_INTERVAL_MS ms this gateway&#x27;s idle limit allows&quot; }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>80</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>81</td><td><code>    if chunks &gt; MAX_DURATION_MS / interval_ms {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>82</td><td><code>        fail Stop { message: &quot;$chunks tokens every $interval_ms ms would run for more than a day&quot; }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>83</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>84</td><td><code>    Plan { streams: args.streams, chunks, interval_ns: interval_ms * 1_000_000 }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>85</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-explain-l88">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>explain</code> <span class="fn-summary-text">(L88–L95) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>e: std.sys.IoError</code> · <strong>Qué devuelve:</strong> <code>str</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>http.errno_of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>88</td><td><code>priv fn explain(e: std.sys.IoError) -&gt; str {</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>89</td><td><code>    let code = http.errno_of(e)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>90</td><td><code>    if code == std.os.EMFILE || code == std.os.ENFILE {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>91</td><td><code>        &quot;$e, so raise the limit, for example with `ulimit -n 8192`&quot;</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>92</td><td><code>    } else {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>93</td><td><code>        &quot;$e&quot;</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>94</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>95</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-check_descriptors-l99">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>check_descriptors</code> <span class="fn-summary-text">(L99–L110) · needs:std.sys.Net, fails:Stop</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>need: u64</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>Vec.new_linear</code> <span class="badge badge-verde">🟢 VERDE</span> — Crea un vector vacío de recursos lineales (que deben cerrarse explícitamente).</li>
+<li><code>Vec.drain_with</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Vacía un vector aplicando una acción de limpieza a cada elemento antes de liberarlo.</li>
+<li><code>std.sys.Net.close_quiet</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Cierra un descriptor de socket ignorando errores de cierre.</li>
+<li><code>std.sys.Net.socket</code> <span class="badge badge-rojo">🔴 ROJO</span> — Abre un nuevo socket de red en el sistema operativo.</li>
+<li><code>probes.push_linear</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-explain-l88"><code>explain</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>99</td><td><code>priv fn check_descriptors(need: u64) needs { std.sys.Net } fails { Stop } {</code></td><td>`std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>100</td><td><code>    let probes = Vec.new_linear&lt;std.os.Fd&gt;()</code></td><td>`Vec.new_linear`: Crea un vector vacío de recursos lineales (que deben cerrarse explícitamente). · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>101</td><td><code>    defer {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>102</td><td><code>        Vec.drain_with&lt;std.os.Fd&gt;(move probes) { move fd =&gt; std.sys.Net.close_quiet(move fd) }</code></td><td>`std.sys.Net.close_quiet`: Cierra un descriptor de socket ignorando errores de cierre. · `Vec.drain_with`: Vacía un vector aplicando una acción de limpieza a cada elemento antes de liberarlo. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>103</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>104</td><td><code>    for opened in 0..need {</code></td><td>Recorre una lista o rango elemento a elemento repitiendo el bloque.</td></tr>
+<tr><td>105</td><td><code>        match (try std.sys.Net.socket(std.sys.IpFamily.V4, std.sys.SockKind.Stream)) {</code></td><td>`std.sys.Net.socket`: Abre un nuevo socket de red en el sistema operativo. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</td></tr>
+<tr><td>106</td><td><code>            .Ok(fd) =&gt; probes.push_linear(move fd),</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>107</td><td><code>            .Err(e) =&gt; fail Stop { message: &quot;this run needs $need sockets but only $opened could be opened: ${explain(e)}&quot; },</code></td><td>Llama a `explain` (definida en este fichero).</td></tr>
+<tr><td>108</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>109</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>110</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-exchange-gateway-routes-l115">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>routes</code> <span class="fn-summary-text">(L115–L119) · layer_service:http.server.Exchange, fails:http.RouteConflict</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>mut b: http.RouterBuilder</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>layer_service:http.server.Exchange</code> — Define la tabla de rutas y planes de manejo de cuerpo de un servidor HTTP.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:http.RouteConflict</code> — Error tipado cuando dos rutas del servidor HTTP colisionan.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>b.add_with_plan</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>115</td><td><code>    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {</code></td><td>`http.RouteConflict`: Error tipado cuando dos rutas del servidor HTTP colisionan. · Declara los errores tipados que esta función puede devolver si algo sale mal. · Permite modificar el contenido de una variable o parámetro en memoria local. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>116</td><td><code>        b.add_with_plan(http.Method.Post, &quot;/v1/chat/completions&quot;, ROUTE_CHAT, http.BodyPlan.Worker {})?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>117</td><td><code>        b.add_with_plan(http.Method.Get, &quot;/v1/stream&quot;, ROUTE_STREAM, http.BodyPlan.Worker {})?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>118</td><td><code>        b.add_with_plan(http.Method.Get, &quot;/healthz&quot;, ROUTE_HEALTH, http.BodyPlan.Discard)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>119</td><td><code>    }</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-exchange-gateway-handle-l122">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>handle</code> <span class="fn-summary-text">(L122–L128) · layer_service:http.server.Exchange</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>meta: http.server.RequestMeta</code>, <code>mut _req: http.Request</code>, <code>_body: http.server.CompletedBody</code> · <strong>Qué devuelve:</strong> <code>http.server.Outcome</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>layer_service:http.server.Exchange</code> — Define la tabla de rutas y planes de manejo de cuerpo de un servidor HTTP.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>http.server.Outcome.Reply</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.Response.text</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.Response.status</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>122</td><td><code>    fn handle(meta: http.server.RequestMeta, mut _req: http.Request, _body: http.server.CompletedBody) -&gt; http.server.Outcome {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>123</td><td><code>        if meta.route_id == ROUTE_HEALTH {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>124</td><td><code>            http.server.Outcome.Reply(http.Response.text(200u16, &quot;ok&quot;))</code></td><td>Llama a `Reply` (definida en este fichero).</td></tr>
+<tr><td>125</td><td><code>        } else {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>126</td><td><code>            http.server.Outcome.Reply(http.Response.status(meta.match_status))</code></td><td>Llama a `Reply` (definida en este fichero).</td></tr>
+<tr><td>127</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>128</td><td><code>    }</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-workerhandler-gateway-handle-l133">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>handle</code> <span class="fn-summary-text">(L133–L140) · layer_service:http.server.WorkerHandler</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>meta: http.server.RequestMeta</code>, <code>mut req: http.Request</code>, <code>_body: http.server.CompletedBody</code> · <strong>Qué devuelve:</strong> <code>http.server.Outcome</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>layer_service:http.server.WorkerHandler</code> — Define el manejador que procesa cada petición HTTP entrante en los hilos trabajadores.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><a href="#llm_gateway-upstream_request-l144"><code>upstream_request</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>http.server.Outcome.Reply</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.Response.status</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>133</td><td><code>    fn handle(meta: http.server.RequestMeta, mut req: http.Request, _body: http.server.CompletedBody) -&gt; http.server.Outcome {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>134</td><td><code>        try {</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>135</td><td><code>            let request = upstream_request(upstream, meta.route_id, req)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>136</td><td><code>            http.server.Outcome.Pipe { upstream: move request }</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>137</td><td><code>        } catch {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>138</td><td><code>            _ =&gt; http.server.Outcome.Reply(http.Response.status(400u16)),</code></td><td>Llama a `Reply` (definida en este fichero).</td></tr>
+<tr><td>139</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>140</td><td><code>    }</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-upstream_request-l144">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>upstream_request</code> <span class="fn-summary-text">(L144–L162) · fails:http.InvalidHeader, fails:std.Malformed</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>origin: str</code>, <code>route: u32</code>, <code>req: http.Request</code> · <strong>Qué devuelve:</strong> <code>http.ClientRequest</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:http.InvalidHeader</code> — Error tipado cuando una cabecera HTTP no cumple el formato válido.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.Malformed</code> — Error tipado que indica que los datos de entrada están mal formados o no se pueden analizar.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.bytes.to_str</code> <span class="badge badge-verde">🟢 VERDE</span> — Convierte bytes UTF-8 en una cadena de texto.</li>
+<li><code>req.body_bytes</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.ClientRequest.post(&quot;$origin/v1/chat/completions&quot;).with_json_body</code> <span class="badge badge-rojo">🔴 ROJO</span> — Construye una petición HTTP POST para enviar datos a una URL.</li>
+<li><code>http.ClientRequest.post</code> <span class="badge badge-rojo">🔴 ROJO</span> — Construye una petición HTTP POST para enviar datos a una URL.</li>
+<li><code>req.query</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>query.is_empty</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.ClientRequest.get</code> <span class="badge badge-rojo">🔴 ROJO</span> — Construye una petición HTTP GET hacia una URL.</li>
+<li><code>req.header</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>out.with_header</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>out.with_timeout</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.ClientTimeout.streaming</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>144</td><td><code>priv fn upstream_request(origin: str, route: u32, req: http.Request) -&gt; http.ClientRequest</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>145</td><td><code>    fails { http.InvalidHeader, std.Malformed }</code></td><td>`http.InvalidHeader`: Error tipado cuando una cabecera HTTP no cumple el formato válido. · `std.Malformed`: Error tipado que indica que los datos de entrada están mal formados o no se pueden analizar. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>146</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>147</td><td><code>    let out: http.ClientRequest = if route == ROUTE_CHAT {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>148</td><td><code>        let body = std.bytes.to_str(req.body_bytes())?</code></td><td>`std.bytes.to_str`: Convierte bytes UTF-8 en una cadena de texto. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>149</td><td><code>        http.ClientRequest.post(&quot;$origin/v1/chat/completions&quot;).with_json_body(body)</code></td><td>`http.ClientRequest.post`: Construye una petición HTTP POST para enviar datos a una URL.</td></tr>
+<tr><td>150</td><td><code>    } else {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>151</td><td><code>        let query = std.bytes.to_str(req.query())?</code></td><td>`std.bytes.to_str`: Convierte bytes UTF-8 en una cadena de texto. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>152</td><td><code>        if query.is_empty() {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>153</td><td><code>            http.ClientRequest.get(&quot;$origin/v1/stream&quot;)</code></td><td>`http.ClientRequest.get`: Construye una petición HTTP GET hacia una URL.</td></tr>
+<tr><td>154</td><td><code>        } else {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>155</td><td><code>            http.ClientRequest.get(&quot;$origin/v1/stream?$query&quot;)</code></td><td>`http.ClientRequest.get`: Construye una petición HTTP GET hacia una URL.</td></tr>
+<tr><td>156</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>157</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>158</td><td><code>    if req.header(&quot;Authorization&quot;) is .Some(credentials) {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>159</td><td><code>        out = out.with_header(&quot;Authorization&quot;, credentials)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>160</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>161</td><td><code>    out.with_timeout(http.ClientTimeout.streaming())</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>162</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-resolve_workers-l166">
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>resolve_workers</code> <span class="fn-summary-text">(L166–L182) · needs:std.tasks.Tasks, fails:Stop</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>wanted: u64</code>, <code>blocking: u64</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.tasks.Tasks</code> — Usa el planificador de tareas concurrentes de Blood.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>http.server.WorkerPool.max_workers</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.tasks.Tasks.carrier_limit</code> <span class="badge badge-verde">🟢 VERDE</span> — Consulta el número máximo de hilos portadores disponibles para tareas concurrentes.</li>
+<li><code>std.num.min</code> <span class="badge badge-verde">🟢 VERDE</span> — Devuelve el menor de dos números.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>166</td><td><code>priv fn resolve_workers(wanted: u64, blocking: u64) -&gt; u64 needs { std.tasks.Tasks } fails { Stop } {</code></td><td>`std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>167</td><td><code>    let limit = http.server.WorkerPool.max_workers()</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>168</td><td><code>    if wanted &gt; limit {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>169</td><td><code>        fail Stop { message: &quot;--workers $wanted is above this host&#x27;s limit of $limit&quot; }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>170</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>171</td><td><code>    let threads = std.tasks.Tasks.carrier_limit()</code></td><td>`std.tasks.Tasks.carrier_limit`: Consulta el número máximo de hilos portadores disponibles para tareas concurrentes. · `std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>172</td><td><code>    let workers = if wanted &gt; 0 {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>173</td><td><code>        wanted</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>174</td><td><code>    } else {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>175</td><td><code>        let free = if threads &gt; blocking { threads - blocking } else { 1 }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>176</td><td><code>        std.num.min(DEFAULT_WORKERS, std.num.min(limit, free))</code></td><td>`std.num.min`: Devuelve el menor de dos números.</td></tr>
+<tr><td>177</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>178</td><td><code>    if workers + blocking &gt; threads {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>179</td><td><code>        fail Stop { message: &quot;$workers workers and $blocking other tasks need more than this host&#x27;s $threads threads&quot; }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>180</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>181</td><td><code>    workers</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>182</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-open_pool-l184">
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>open_pool</code> <span class="fn-summary-text">(L184–L192) · needs:std.tasks.Tasks, fails:Stop</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>streams: u64</code>, <code>workers: u64</code> · <strong>Qué devuelve:</strong> <code>http.server.WorkerPool</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.tasks.Tasks</code> — Usa el planificador de tareas concurrentes de Blood.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>http.server.WorkerPool.new</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>184</td><td><code>priv fn open_pool(streams: u64, workers: u64) -&gt; http.server.WorkerPool needs { std.tasks.Tasks } fails { Stop } {</code></td><td>`std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>185</td><td><code>    let config = http.server.WorkerConfig {</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>186</td><td><code>        offload: http.server.OffloadOptions { max_in_flight: streams + 64 },</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>187</td><td><code>        workers,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>188</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>189</td><td><code>    http.server.WorkerPool.new(config) catch {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>190</td><td><code>        http.server.WorkerLimitExceeded { requested, limit } =&gt; fail Stop { message: &quot;$requested workers is above this host&#x27;s limit of $limit&quot; },</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>191</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>192</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-bind_gateway-l194">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>bind_gateway</code> <span class="fn-summary-text">(L194–L200) · needs:std.sys.Net, fails:Stop</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>port: u16</code>, <code>streams: u64</code> · <strong>Qué devuelve:</strong> <code>(http.server.BoundServer, http.server.Handle)</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>http.server.BoundServer.bind</code> <span class="badge badge-rojo">🔴 ROJO</span> — Abre y vincula un servidor HTTP en una dirección y puerto de red.</li>
+<li><a href="#llm_gateway-explain-l88"><code>explain</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+<li><code>e.with_path</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>194</td><td><code>priv fn bind_gateway(port: u16, streams: u64) -&gt; (http.server.BoundServer, http.server.Handle)</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>195</td><td><code>    needs { std.sys.Net } fails { Stop }</code></td><td>`std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>196</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>197</td><td><code>    http.server.BoundServer.bind(http.server.Config { addr: http.LOOPBACK, port, max_conns: streams + 128 }) catch {</code></td><td>`http.server.BoundServer.bind`: Abre y vincula un servidor HTTP en una dirección y puerto de red.</td></tr>
+<tr><td>198</td><td><code>        e =&gt; fail Stop { message: &quot;could not listen on ${explain(e.with_path(&quot;127.0.0.1:$port&quot;))}&quot; },</code></td><td>Llama a `explain` (definida en este fichero).</td></tr>
+<tr><td>199</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>200</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-run_gateway-l203">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>run_gateway</code> <span class="fn-summary-text">(L203–L232) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+12)</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>srv: http.server.BoundServer</code>, <code>pool: http.server.WorkerPool</code>, <code>origin: str</code>, <code>streams: u64</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:http.client.HostLookup</code> — Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Clock</code> — Permite consultar el reloj del sistema para medir tiempos o caducidades.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Random</code> — Solicita bytes aleatorios del generador del sistema operativo.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.TlsRoots</code> — Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.tasks.Tasks</code> — Usa el planificador de tareas concurrentes de Blood.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>provides:http.server.SseHub.None</code> — Desactiva el concentrador de eventos SSE (Server-Sent Events) en el servidor HTTP.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>provides:WorkerHandler.Gateway(origin)</code> — sin traducir</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>provides:http.server.WorkerLane.FromPool(pool)</code> — Asigna un grupo de trabajadores para atender peticiones HTTP concurrentes.</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>provides:tls.Disabled</code> — Desactiva el cifrado TLS en el servidor HTTP (tráfico en claro, solo recomendable en local/pruebas).</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>provides:Exchange.Gateway</code> — sin traducir</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>provides:http.server.Ticker.None</code> — Desactiva el temporizador periódico interno del servidor HTTP.</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>provides:http.server.PipeLane.Live(pipe)</code> — Activa el carril de streaming/reenvío en vivo para peticiones HTTP de larga duración.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>http.client.ClientReactorConfig.default().with_allow_http(true).with_allow_private_ips</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.client.ClientReactorConfig.default().with_allow_http</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.client.ClientReactorConfig.default</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>WorkerHandler.Gateway</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>pool.run</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>pool.close</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.server.WorkerLane.FromPool</code> <span class="badge badge-rojo">🔴 ROJO</span> — Asigna un grupo de trabajadores para atender peticiones HTTP concurrentes.</li>
+<li><code>http.server.PipeLane.Live</code> <span class="badge badge-rojo">🔴 ROJO</span> — Activa el carril de streaming/reenvío en vivo para peticiones HTTP de larga duración.</li>
+<li><code>srv.run</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>workers.join_ok</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>fault.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>203</td><td><code>priv fn run_gateway(move srv: http.server.BoundServer, pool: http.server.WorkerPool, origin: str, streams: u64)</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>204</td><td><code>    needs { http.client.HostLookup, std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.TlsRoots, std.tasks.Tasks }</code></td><td>`http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS). · `std.sys.TlsRoots`: Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS. · `std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · `std.sys.Random`: Solicita bytes aleatorios del generador del sistema operativo. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse.</td></tr>
+<tr><td>205</td><td><code>    fails { Stop }</code></td><td>Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>206</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>207</td><td><code>    let pipe = http.server.PipeConfig {</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>208</td><td><code>        client: http.client.ClientReactorConfig.default().with_allow_http(true).with_allow_private_ips(true),</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>209</td><td><code>        max_in_flight: streams + 64,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>210</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>211</td><td><code>    let fault: str = provide { http.server.SseHub.None, WorkerHandler.Gateway(origin) } {</code></td><td>`http.server.SseHub.None`: Desactiva el concentrador de eventos SSE (Server-Sent Events) en el servidor HTTP. · Inyecta una implementación concreta de uno o varios servicios para todo el bloque de código interior. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>212</td><td><code>        scope {</code></td><td>Lanza tareas concurrentes estructuradas dentro de un ámbito que espera a que terminen.</td></tr>
+<tr><td>213</td><td><code>            let workers = fork { pool.run() }</code></td><td>Lanza tareas concurrentes estructuradas dentro de un ámbito que espera a que terminen. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>214</td><td><code>            defer pool.close()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>215</td><td><code>            let ended: str = provide { http.server.WorkerLane.FromPool(pool) } {</code></td><td>`http.server.WorkerLane.FromPool`: Asigna un grupo de trabajadores para atender peticiones HTTP concurrentes. · Inyecta una implementación concreta de uno o varios servicios para todo el bloque de código interior. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>216</td><td><code>                provide { tls.Disabled, Exchange.Gateway, http.server.Ticker.None, http.server.PipeLane.Live(pipe) } {</code></td><td>`http.server.PipeLane.Live`: Activa el carril de streaming/reenvío en vivo para peticiones HTTP de larga duración. · `http.server.Ticker.None`: Desactiva el temporizador periódico interno del servidor HTTP. · `tls.Disabled`: Desactiva el cifrado TLS en el servidor HTTP (tráfico en claro, solo recomendable en local/pruebas). · Inyecta una implementación concreta de uno o varios servicios para todo el bloque de código interior.</td></tr>
+<tr><td>217</td><td><code>                    try {</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>218</td><td><code>                        srv.run()?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>219</td><td><code>                        &quot;&quot;</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>220</td><td><code>                    } catch {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>221</td><td><code>                        std.sys.IoError { kind, .. } =&gt; &quot;$kind&quot;,</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</td></tr>
+<tr><td>222</td><td><code>                        _ =&gt; &quot;two routes conflict&quot;,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>223</td><td><code>                    }</code></td><td>—</td></tr>
+<tr><td>224</td><td><code>                }</code></td><td>—</td></tr>
+<tr><td>225</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>226</td><td><code>            pool.close()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>227</td><td><code>            workers.join_ok()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>228</td><td><code>            ended</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>229</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>230</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>231</td><td><code>    if fault.len() &gt; 0 { fail Stop { message: &quot;the gateway stopped: $fault&quot; } }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>232</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-step-l244">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>Step</code> <span class="fn-summary-text">(L244–L246) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>e: std.sys.IoError</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>e.is_interrupted</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>Step.Failed</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-explain-l88"><code>explain</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>244</td><td><code>priv fn Step.of_error(e: std.sys.IoError) -&gt; Step {</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>245</td><td><code>    if e.kind is std.sys.IoKind.WouldBlock || e.is_interrupted() { Step.Blocked } else { Step.Failed(explain(e)) }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>246</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-conn-l256">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>Conn</code> <span class="fn-summary-text">(L256–L261) · needs:std.sys.Net</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>mut c: Conn</code>, <code>fd: std.os.Fd</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Net.recv_upto</code> <span class="badge badge-rojo">🔴 ROJO</span> — Recibe bytes desde un socket de red y los guarda en un búfer.</li>
+<li><code>Step.of_error</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>256</td><td><code>priv fn Conn.fill(mut c: Conn, fd: std.os.Fd) -&gt; Step needs { std.sys.Net } {</code></td><td>`std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>257</td><td><code>    match (try std.sys.Net.recv_upto(fd, mut c.rx, READ_BYTES)) {</code></td><td>`std.sys.Net.recv_upto`: Recibe bytes desde un socket de red y los guarda en un búfer. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>258</td><td><code>        .Ok(n) =&gt; if n == 0 { Step.Eof } else { Step.Done },</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>259</td><td><code>        .Err(e) =&gt; Step.of_error(e),</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>260</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>261</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-conn-l264">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>Conn</code> <span class="fn-summary-text">(L264–L274) · needs:std.sys.Net</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>mut c: Conn</code>, <code>fd: std.os.Fd</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>c.tx.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Net.send_from</code> <span class="badge badge-rojo">🔴 ROJO</span> — Envía bytes por un socket de red.</li>
+<li><code>Step.of_error</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>c.tx.clear</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>264</td><td><code>priv fn Conn.flush(mut c: Conn, fd: std.os.Fd) -&gt; Step needs { std.sys.Net } {</code></td><td>`std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>265</td><td><code>    while c.sent &lt; c.tx.len() {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>266</td><td><code>        match (try std.sys.Net.send_from(fd, c.tx, c.sent)) {</code></td><td>`std.sys.Net.send_from`: Envía bytes por un socket de red. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</td></tr>
+<tr><td>267</td><td><code>            .Ok(n) =&gt; { c.sent += n },</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>268</td><td><code>            .Err(e) =&gt; return Step.of_error(e),</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>269</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>270</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>271</td><td><code>    c.tx.clear()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>272</td><td><code>    c.sent = 0</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>273</td><td><code>    Step.Done</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>274</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-has_head-l276">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>has_head</code> <span class="fn-summary-text">(L276–L278) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>rx: [u8]</code> · <strong>Qué devuelve:</strong> <code>bool</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.bytes.find</code> <span class="badge badge-verde">🟢 VERDE</span> — Busca una subsecuencia de bytes dentro de otra.</li>
+<li><code>rx.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>276</td><td><code>priv fn has_head(rx: [u8]) -&gt; bool {</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>277</td><td><code>    std.bytes.find(rx, 0, rx.len(), b&quot;\r\n\r\n&quot;) &lt; rx.len()</code></td><td>`std.bytes.find`: Busca una subsecuencia de bytes dentro de otra.</td></tr>
+<tr><td>278</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-watch-l281">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>watch</code> <span class="fn-summary-text">(L281–L287) · needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>slot: u64</code>, <code>interest: std.sys.Interest</code>, <code>fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Poll.modify_fd</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Cambia los eventos vigilados para un socket ya registrado.</li>
+<li><code>fd.borrow</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>281</td><td><code>priv fn watch(slot: u64, interest: std.sys.Interest, fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;, mut poller: std.sys.Poller)</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>282</td><td><code>    needs { std.sys.Poll } fails { std.sys.IoError }</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>283</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>284</td><td><code>    if fds[slot] is .Some(fd) {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>285</td><td><code>        std.sys.Poll.modify_fd(mut poller, fd.borrow(), std.sys.Token { raw: slot }, interest)?</code></td><td>`std.sys.Poll.modify_fd`: Cambia los eventos vigilados para un socket ya registrado. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>286</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>287</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-adopt-l290">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>adopt</code> <span class="fn-summary-text">(L290–L298) · needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>fd: std.os.Fd</code>, <code>interest: std.sys.Interest</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>fds.len_linear</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>fds.push_linear</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Poll.register_fd</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Registra un descriptor de archivo o socket para vigilar eventos de lectura/escritura.</li>
+<li><code>held.borrow</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>290</td><td><code>priv fn adopt(move fd: std.os.Fd, interest: std.sys.Interest, mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;, mut poller: std.sys.Poller)</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>291</td><td><code>    needs { std.sys.Poll } fails { std.sys.IoError }</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>292</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>293</td><td><code>    let slot = fds.len_linear()</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>294</td><td><code>    fds.push_linear(.Some(move fd))</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>295</td><td><code>    if fds[slot] is .Some(held) {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>296</td><td><code>        std.sys.Poll.register_fd(mut poller, held.borrow(), std.sys.Token { raw: slot }, interest)?</code></td><td>`std.sys.Poll.register_fd`: Registra un descriptor de archivo o socket para vigilar eventos de lectura/escritura. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>297</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>298</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-drop_fd-l300">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>drop_fd</code> <span class="fn-summary-text">(L300–L306) · needs:std.sys.Net, needs:std.sys.Poll</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>slot: u64</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.mem.replace</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Sustituye un valor en memoria por otro y devuelve el valor anterior.</li>
+<li><code>std.sys.Poll.deregister_fd</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Deja de vigilar eventos sobre un socket registrado.</li>
+<li><code>fd.borrow</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Net.close_quiet</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Cierra un descriptor de socket ignorando errores de cierre.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>300</td><td><code>priv fn drop_fd(slot: u64, mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;, mut poller: std.sys.Poller) needs { std.sys.Net, std.sys.Poll } {</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>301</td><td><code>    let held = std.mem.replace&lt;Option&lt;std.os.Fd&gt;&gt;(mut fds[slot], .None)</code></td><td>`std.mem.replace`: Sustituye un valor en memoria por otro y devuelve el valor anterior. · Permite modificar el contenido de una variable o parámetro en memoria local. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>302</td><td><code>    if move held is .Some(fd) {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>303</td><td><code>        let _ = try std.sys.Poll.deregister_fd(mut poller, fd.borrow())</code></td><td>`std.sys.Poll.deregister_fd`: Deja de vigilar eventos sobre un socket registrado. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Permite modificar el contenido de una variable o parámetro en memoria local. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>304</td><td><code>        std.sys.Net.close_quiet(move fd)</code></td><td>`std.sys.Net.close_quiet`: Cierra un descriptor de socket ignorando errores de cierre. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>305</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>306</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-close_all-l308">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>close_all</code> <span class="fn-summary-text">(L308–L312) · needs:std.sys.Net</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>Vec.drain_with</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Vacía un vector aplicando una acción de limpieza a cada elemento antes de liberarlo.</li>
+<li><code>std.sys.Net.close_quiet</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Cierra un descriptor de socket ignorando errores de cierre.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>308</td><td><code>priv fn close_all(move fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;) needs { std.sys.Net } {</code></td><td>`std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>309</td><td><code>    Vec.drain_with&lt;Option&lt;std.os.Fd&gt;&gt;(move fds) { move held =&gt;</code></td><td>`Vec.drain_with`: Vacía un vector aplicando una acción de limpieza a cada elemento antes de liberarlo. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>310</td><td><code>        if move held is .Some(fd) { std.sys.Net.close_quiet(move fd) }</code></td><td>`std.sys.Net.close_quiet`: Cierra un descriptor de socket ignorando errores de cierre. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>311</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>312</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-token_event-l327">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>token_event</code> <span class="fn-summary-text">(L327–L327) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>k: u64</code> · <strong>Qué devuelve:</strong> <code>str</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong> ninguna llamada</p>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>327</td><td><code>priv fn token_event(k: u64) -&gt; str { &quot;data: tok-$k\n\n&quot; }</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-reply-l330">
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>Reply</code> <span class="fn-summary-text">(L330–L335) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>mut r: Reply</code>, <code>chunks: u64</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong></p><ul>
+<li><a href="#llm_gateway-token_event-l327"><code>token_event</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+<li><code>r.io.tx.push_str</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.text.fmt_hex_u64</code> <span class="badge badge-verde">🟢 VERDE</span> — Formatea un entero de 64 bits como texto hexadecimal.</li>
+<li><code>event.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>330</td><td><code>priv fn Reply.push_token(mut r: Reply, chunks: u64) {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>331</td><td><code>    let event = token_event(r.next)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>332</td><td><code>    r.io.tx.push_str(&quot;${std.text.fmt_hex_u64(event.len(), 1)}\r\n$event\r\n&quot;)</code></td><td>`std.text.fmt_hex_u64`: Formatea un entero de 64 bits como texto hexadecimal.</td></tr>
+<tr><td>333</td><td><code>    r.next += 1</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>334</td><td><code>    if r.next == chunks { r.io.tx.push_str(&quot;0\r\n\r\n&quot;) }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>335</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-pump-l338">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>pump</code> <span class="fn-summary-text">(L338–L352) · needs:std.sys.Net, needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>slot: u64</code>, <code>chunks: u64</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut replies: Vec&lt;Reply&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>replies[slot].io.flush</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>Step.Failed</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-drop_fd-l300"><code>drop_fd</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Interest.of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-watch-l281"><code>watch</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>readable.with</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>338</td><td><code>priv fn pump(slot: u64, chunks: u64, mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;, mut replies: Vec&lt;Reply&gt;, mut poller: std.sys.Poller)</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>339</td><td><code>    needs { std.sys.Net, std.sys.Poll } fails { std.sys.IoError }</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>340</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>341</td><td><code>    let step: Step = if fds[slot] is .Some(fd) { replies[slot].io.flush(fd) } else { return }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>342</td><td><code>    let blocked = step is Step.Blocked</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>343</td><td><code>    if step is Step.Failed(_) || (!blocked &amp;&amp; replies[slot].next == chunks) {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>344</td><td><code>        drop_fd(slot, mut fds, mut poller)</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>345</td><td><code>        return</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>346</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>347</td><td><code>    if blocked != replies[slot].blocked {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>348</td><td><code>        replies[slot].blocked = blocked</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>349</td><td><code>        let readable = std.sys.Interest.of(.Readable)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>350</td><td><code>        watch(slot, if blocked { readable.with(.Writable) } else { readable }, fds, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Ejecuta un bloque u otro según si se cumple una condición. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>351</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>352</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-accept_all-l354">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>accept_all</code> <span class="fn-summary-text">(L354–L368) · needs:std.sys.Net, needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>listener: std.os.Fd</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut replies: Vec&lt;Reply&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Net.accept_nonblocking</code> <span class="badge badge-rojo">🔴 ROJO</span> — Acepta una conexión de red entrante sin bloquear el hilo actual.</li>
+<li><code>e.is_interrupted</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>replies.push</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-adopt-l290"><code>adopt</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Interest.of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>354</td><td><code>priv fn accept_all(listener: std.os.Fd, mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;, mut replies: Vec&lt;Reply&gt;, mut poller: std.sys.Poller)</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>355</td><td><code>    needs { std.sys.Net, std.sys.Poll } fails { std.sys.IoError }</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>356</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>357</td><td><code>    loop {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>358</td><td><code>        let fd: std.os.Fd = match (try std.sys.Net.accept_nonblocking(listener)) {</code></td><td>`std.sys.Net.accept_nonblocking`: Acepta una conexión de red entrante sin bloquear el hilo actual. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>359</td><td><code>            .Ok(peer) =&gt; move peer,</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>360</td><td><code>            .Err(e) =&gt; {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>361</td><td><code>                if e.kind is std.sys.IoKind.WouldBlock || e.is_interrupted() { return }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>362</td><td><code>                fail e</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>363</td><td><code>            },</code></td><td>—</td></tr>
+<tr><td>364</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>365</td><td><code>        replies.push(Reply {})</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>366</td><td><code>        adopt(move fd, std.sys.Interest.of(.Readable), mut fds, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>367</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>368</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-run_upstream-l371">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>run_upstream</code> <span class="fn-summary-text">(L371–L421) · needs:std.sys.Net, needs:std.sys.Poll, needs:std.sys.Clock (+1)</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>listener: std.os.Fd</code>, <code>plan: Plan</code>, <code>stop: std.sync.Atomic&lt;bool&gt;</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Clock</code> — Permite consultar el reloj del sistema para medir tiempos o caducidades.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Net.set_nonblocking</code> <span class="badge badge-rojo">🔴 ROJO</span> — Configura un socket de red en modo no bloqueante.</li>
+<li><code>std.sys.Poll.open</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Crea una instancia de vigilancia de eventos de E/S (epoll/kqueue).</li>
+<li><code>std.sys.Poll.close</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Cierra y libera el descriptor del multiplexor de eventos.</li>
+<li><code>std.sys.Poll.register_fd</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Registra un descriptor de archivo o socket para vigilar eventos de lectura/escritura.</li>
+<li><code>listener.borrow</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Interest.of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>Vec.new_linear</code> <span class="badge badge-verde">🟢 VERDE</span> — Crea un vector vacío de recursos lineales (que deben cerrarse explícitamente).</li>
+<li><a href="#llm_gateway-close_all-l308"><code>close_all</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>std.sys.TimerHeap.new</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>stop.load</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Clock.now</code> <span class="badge badge-verde">🟢 VERDE</span> — Lee el instante actual del reloj del sistema.</li>
+<li><code>timers.pop_due</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>replies[slot].push_token</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-pump-l338"><code>pump</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>timers.set</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>timers.next</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.num.min</code> <span class="badge badge-verde">🟢 VERDE</span> — Devuelve el menor de dos números.</li>
+<li><code>std.sys.Poll.wait</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Espera hasta que haya actividad de red/E/S o venza el tiempo límite.</li>
+<li><code>events.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-accept_all-l354"><code>accept_all</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>replies[slot].io.fill</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-has_head-l276"><code>has_head</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+<li><code>replies[slot].io.rx.view_of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>replies[slot].io.tx.push_str</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>Step.Failed</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-drop_fd-l300"><code>drop_fd</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>371</td><td><code>priv fn run_upstream(listener: std.os.Fd, plan: Plan, stop: std.sync.Atomic&lt;bool&gt;)</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>372</td><td><code>    needs { std.sys.Net, std.sys.Poll, std.sys.Clock } fails { std.sys.IoError }</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>373</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>374</td><td><code>    std.sys.Net.set_nonblocking(listener, true)?</code></td><td>`std.sys.Net.set_nonblocking`: Configura un socket de red en modo no bloqueante. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>375</td><td><code>    let poller = std.sys.Poll.open()?</code></td><td>`std.sys.Poll.open`: Crea una instancia de vigilancia de eventos de E/S (epoll/kqueue). · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>376</td><td><code>    defer { let _ = try std.sys.Poll.close(mut poller) }</code></td><td>`std.sys.Poll.close`: Cierra y libera el descriptor del multiplexor de eventos. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Permite modificar el contenido de una variable o parámetro en memoria local. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>377</td><td><code>    std.sys.Poll.register_fd(mut poller, listener.borrow(), std.sys.Token { raw: LISTENER }, std.sys.Interest.of(.Readable))?</code></td><td>`std.sys.Poll.register_fd`: Registra un descriptor de archivo o socket para vigilar eventos de lectura/escritura. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>378</td><td><code>    let fds = Vec.new_linear&lt;Option&lt;std.os.Fd&gt;&gt;()</code></td><td>`Vec.new_linear`: Crea un vector vacío de recursos lineales (que deben cerrarse explícitamente). · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>379</td><td><code>    defer close_all(move fds)</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>380</td><td><code>    let replies: Vec&lt;Reply&gt; = []</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>381</td><td><code>    let timers = std.sys.TimerHeap.new()</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>382</td><td><code>    let events: Vec&lt;std.sys.PollEvent&gt; = []</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>384</td><td><code>    while !stop.load(std.sync.Ordering.Acquire) {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>385</td><td><code>        let now = std.sys.Clock.now()</code></td><td>`std.sys.Clock.now`: Lee el instante actual del reloj del sistema. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>386</td><td><code>        while timers.pop_due(now) is .Some(slot) {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>387</td><td><code>            if fds[slot] is .None { continue }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>388</td><td><code>            replies[slot].push_token(plan.chunks)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>389</td><td><code>            pump(slot, plan.chunks, mut fds, mut replies, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>390</td><td><code>            if replies[slot].next &lt; plan.chunks {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>391</td><td><code>                timers.set(slot, .Some(replies[slot].first_ns + replies[slot].next * plan.interval_ns))</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>392</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>393</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>395</td><td><code>        let due = timers.next() ?? (now + STOP_CHECK_NS)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>396</td><td><code>        let wait_ns: u64 = if due &gt; now { std.num.min(due - now, STOP_CHECK_NS) } else { 0 }</code></td><td>`std.num.min`: Devuelve el menor de dos números. · Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>397</td><td><code>        let _ = std.sys.Poll.wait(mut poller, mut events, .Some(wait_ns))?</code></td><td>`std.sys.Poll.wait`: Espera hasta que haya actividad de red/E/S o venza el tiempo límite. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>398</td><td><code>        for i in 0..events.len() {</code></td><td>Recorre una lista o rango elemento a elemento repitiendo el bloque.</td></tr>
+<tr><td>399</td><td><code>            let slot = events[i].token.raw</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>400</td><td><code>            if slot == LISTENER {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>401</td><td><code>                accept_all(listener, mut fds, mut replies, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>402</td><td><code>                continue</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>403</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>404</td><td><code>            if replies[slot].blocked &amp;&amp; events[i].writable {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>405</td><td><code>                pump(slot, plan.chunks, mut fds, mut replies, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>406</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>407</td><td><code>            let step: Step = if fds[slot] is .Some(fd) { replies[slot].io.fill(fd) } else { continue }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>408</td><td><code>            match step {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>409</td><td><code>                Step.Blocked =&gt; continue,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>410</td><td><code>                Step.Done =&gt; {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>411</td><td><code>                    if replies[slot].first_ns != 0 || !has_head(replies[slot].io.rx.view_of()) { continue }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>412</td><td><code>                    replies[slot].first_ns = std.sys.Clock.now() + plan.interval_ns</code></td><td>`std.sys.Clock.now`: Lee el instante actual del reloj del sistema. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades.</td></tr>
+<tr><td>413</td><td><code>                    timers.set(slot, .Some(replies[slot].first_ns))</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>414</td><td><code>                    replies[slot].io.tx.push_str(&quot;HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n&quot;)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>415</td><td><code>                    pump(slot, plan.chunks, mut fds, mut replies, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>416</td><td><code>                },</code></td><td>—</td></tr>
+<tr><td>417</td><td><code>                Step.Eof | Step.Failed(_) =&gt; drop_fd(slot, mut fds, mut poller),</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>418</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>419</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>420</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>421</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-report-l450">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>Report</code> <span class="fn-summary-text">(L450–L450) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>r: Report</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong> ninguna llamada</p>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>450</td><td><code>priv fn Report.settled(r: Report) -&gt; u64 { r.completed + r.errors + r.premature }</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-report-l452">
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>Report</code> <span class="fn-summary-text">(L452–L454) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>mut r: Report</code>, <code>message: str</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>r.first_error.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>message.clone</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>452</td><td><code>priv fn Report.note(mut r: Report, message: str) {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>453</td><td><code>    if r.first_error.len() == 0 { r.first_error = message.clone() }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>454</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-report-l458">
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>Report</code> <span class="fn-summary-text">(L458–L472) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>mut r: Report</code>, <code>id: u64</code>, <code>rx: [u8]</code>, <code>want: str</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>http.parse_reply</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>r.note</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>rx.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.bytes.eq</code> <span class="badge badge-verde">🟢 VERDE</span> — Compara dos secuencias de bytes y devuelve si son idénticas.</li>
+<li><code>reply.body.view_of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>reply.body.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>want.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>458</td><td><code>priv fn Report.judge(mut r: Report, id: u64, rx: [u8], want: str) {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>459</td><td><code>    let reply: http.Reply = http.parse_reply(rx, false) catch {</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>460</td><td><code>        _ =&gt; {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>461</td><td><code>            r.premature += 1</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>462</td><td><code>            r.note(&quot;stream $id closed after ${rx.len()} bytes, before its reply ended&quot;)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>463</td><td><code>            return</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>464</td><td><code>        },</code></td><td>—</td></tr>
+<tr><td>465</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>466</td><td><code>    if reply.status == 200 &amp;&amp; std.bytes.eq(reply.body.view_of(), want) {</code></td><td>`std.bytes.eq`: Compara dos secuencias de bytes y devuelve si son idénticas. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>467</td><td><code>        r.completed += 1</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>468</td><td><code>    } else {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>469</td><td><code>        r.errors += 1</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>470</td><td><code>        r.note(&quot;stream $id got HTTP ${reply.status} with a ${reply.body.len()} byte body, expected 200 with ${want.len()} bytes of tokens&quot;)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>471</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>472</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-stream-l475">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>Stream</code> <span class="fn-summary-text">(L475–L487) · needs:std.sys.Net</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>mut s: Stream</code>, <code>fd: std.os.Fd</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Net.connect_finish</code> <span class="badge badge-rojo">🔴 ROJO</span> — Completa y verifica el establecimiento de una conexión de red asíncrona.</li>
+<li><code>Step.Failed</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-explain-l88"><code>explain</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+<li><code>s.io.flush</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>s.io.fill</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.bytes.starts_with</code> <span class="badge badge-verde">🟢 VERDE</span> — Comprueba si una secuencia de bytes empieza por un prefijo dado.</li>
+<li><code>s.io.rx.view_of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-has_head-l276"><code>has_head</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>475</td><td><code>priv fn Stream.advance(mut s: Stream, fd: std.os.Fd) -&gt; Step needs { std.sys.Net } {</code></td><td>`std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>476</td><td><code>    if s.phase is Phase.Dialing {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>477</td><td><code>        if (try std.sys.Net.connect_finish(fd)) is .Err(e) { return Step.Failed(explain(e)) }</code></td><td>`std.sys.Net.connect_finish`: Completa y verifica el establecimiento de una conexión de red asíncrona. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>478</td><td><code>        let sent = s.io.flush(fd)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>479</td><td><code>        if sent is Step.Done { s.phase = Phase.Waiting }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>480</td><td><code>        return sent</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>481</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>482</td><td><code>    let got = s.io.fill(fd)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>483</td><td><code>    if s.phase is Phase.Waiting &amp;&amp; std.bytes.starts_with(s.io.rx.view_of(), b&quot;HTTP/1.1 200 &quot;) &amp;&amp; has_head(s.io.rx.view_of()) {</code></td><td>`std.bytes.starts_with`: Comprueba si una secuencia de bytes empieza por un prefijo dado. · Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>484</td><td><code>        s.phase = Phase.Streaming</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>485</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>486</td><td><code>    got</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>487</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-dial-l490">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>dial</code> <span class="fn-summary-text">(L490–L502) · needs:std.sys.Net, needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>port: u16</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut streams: Vec&lt;Stream&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Net.connect_start</code> <span class="badge badge-rojo">🔴 ROJO</span> — Inicia una conexión de red saliente hacia una dirección remota.</li>
+<li><code>std.sys.SocketAddr.localhost</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>io.tx.push_str</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>streams.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>streams.push</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-adopt-l290"><code>adopt</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Interest.of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>490</td><td><code>priv fn dial(port: u16, mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;, mut streams: Vec&lt;Stream&gt;, mut poller: std.sys.Poller)</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Permite modificar el contenido de una variable o parámetro en memoria local. · Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>491</td><td><code>    needs { std.sys.Net, std.sys.Poll } fails { std.sys.IoError }</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>492</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>493</td><td><code>    let started = std.sys.Net.connect_start(std.sys.SocketAddr.localhost(port))?</code></td><td>`std.sys.Net.connect_start`: Inicia una conexión de red saliente hacia una dirección remota. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>494</td><td><code>    let fd: std.os.Fd = match move started {</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>495</td><td><code>        std.os.TcpConnectStart.Connected { fd } =&gt; move fd,</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>496</td><td><code>        std.os.TcpConnectStart.InProgress { fd } =&gt; move fd,</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>497</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>498</td><td><code>    let io = Conn {}</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>499</td><td><code>    io.tx.push_str(&quot;GET /v1/stream?id=${streams.len()} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n&quot;)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>500</td><td><code>    streams.push(Stream { io: move io })</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>501</td><td><code>    adopt(move fd, std.sys.Interest.of(.Writable), mut fds, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>502</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-drive-l505">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>drive</code> <span class="fn-summary-text">(L505–L563) · needs:std.sys.Net, needs:std.sys.Poll, needs:std.sys.Clock (+1)</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>port: u16</code>, <code>plan: Plan</code> · <strong>Qué devuelve:</strong> <code>Report</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Clock</code> — Permite consultar el reloj del sistema para medir tiempos o caducidades.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Poll.open</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Crea una instancia de vigilancia de eventos de E/S (epoll/kqueue).</li>
+<li><code>std.sys.Poll.close</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Cierra y libera el descriptor del multiplexor de eventos.</li>
+<li><code>Vec.new_linear</code> <span class="badge badge-verde">🟢 VERDE</span> — Crea un vector vacío de recursos lineales (que deben cerrarse explícitamente).</li>
+<li><a href="#llm_gateway-close_all-l308"><code>close_all</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>want.push</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-token_event-l327"><code>token_event</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Clock.now</code> <span class="badge badge-verde">🟢 VERDE</span> — Lee el instante actual del reloj del sistema.</li>
+<li><code>report.settled</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>report.note</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>streams.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-dial-l490"><code>dial</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Poll.wait</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Espera hasta que haya actividad de red/E/S o venza el tiempo límite.</li>
+<li><code>events.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>streams[id].advance</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-watch-l281"><code>watch</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Interest.of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.num.max</code> <span class="badge badge-verde">🟢 VERDE</span> — Devuelve el mayor de dos números.</li>
+<li><code>report.judge</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>streams[id].io.rx.view_of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>Step.Failed</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-drop_fd-l300"><code>drop_fd</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>505</td><td><code>priv fn drive(port: u16, plan: Plan) -&gt; Report</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>506</td><td><code>    needs { std.sys.Net, std.sys.Poll, std.sys.Clock } fails { std.sys.IoError }</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>507</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>508</td><td><code>    let poller = std.sys.Poll.open()?</code></td><td>`std.sys.Poll.open`: Crea una instancia de vigilancia de eventos de E/S (epoll/kqueue). · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>509</td><td><code>    defer { let _ = try std.sys.Poll.close(mut poller) }</code></td><td>`std.sys.Poll.close`: Cierra y libera el descriptor del multiplexor de eventos. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Permite modificar el contenido de una variable o parámetro en memoria local. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>510</td><td><code>    let fds = Vec.new_linear&lt;Option&lt;std.os.Fd&gt;&gt;()</code></td><td>`Vec.new_linear`: Crea un vector vacío de recursos lineales (que deben cerrarse explícitamente). · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>511</td><td><code>    defer close_all(move fds)</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>512</td><td><code>    let streams: Vec&lt;Stream&gt; = []</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>513</td><td><code>    let events: Vec&lt;std.sys.PollEvent&gt; = []</code></td><td>`std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>514</td><td><code>    let want = &quot;&quot;</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>515</td><td><code>    for k in 0..plan.chunks { want.push(token_event(k)) }</code></td><td>Recorre una lista o rango elemento a elemento repitiendo el bloque.</td></tr>
+<tr><td>517</td><td><code>    let report = Report {}</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>518</td><td><code>    let unanswered: u64 = 0</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>519</td><td><code>    let live: u64 = 0</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>520</td><td><code>    let start = std.sys.Clock.now()</code></td><td>`std.sys.Clock.now`: Lee el instante actual del reloj del sistema. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>521</td><td><code>    let deadline = start + plan.chunks * plan.interval_ns + GRACE_NS</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>522</td><td><code>    while report.settled() &lt; plan.streams {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>523</td><td><code>        let now = std.sys.Clock.now()</code></td><td>`std.sys.Clock.now`: Lee el instante actual del reloj del sistema. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>524</td><td><code>        if now &gt;= deadline {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>525</td><td><code>            let stuck = plan.streams - report.settled()</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>526</td><td><code>            report.errors += stuck</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>527</td><td><code>            report.note(&quot;$stuck streams were still unfinished ${GRACE_NS / 1_000_000_000} s after their last token was due&quot;)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>528</td><td><code>            break</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>529</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>530</td><td><code>        while streams.len() &lt; plan.streams &amp;&amp; unanswered &lt; RAMP_WINDOW {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>531</td><td><code>            dial(port, mut fds, mut streams, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>532</td><td><code>            unanswered += 1</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>533</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>535</td><td><code>        let _ = std.sys.Poll.wait(mut poller, mut events, .Some(deadline - now))?</code></td><td>`std.sys.Poll.wait`: Espera hasta que haya actividad de red/E/S o venza el tiempo límite. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>536</td><td><code>        for i in 0..events.len() {</code></td><td>Recorre una lista o rango elemento a elemento repitiendo el bloque.</td></tr>
+<tr><td>537</td><td><code>            let id = events[i].token.raw</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>538</td><td><code>            let before = streams[id].phase</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>539</td><td><code>            let step: Step = if fds[id] is .Some(fd) { streams[id].advance(fd) } else { continue }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>540</td><td><code>            let after = streams[id].phase</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>541</td><td><code>            if before is Phase.Dialing &amp;&amp; after is Phase.Waiting {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>542</td><td><code>                watch(id, std.sys.Interest.of(.Readable), fds, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>543</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>544</td><td><code>            if before is Phase.Waiting &amp;&amp; after is Phase.Streaming {</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>545</td><td><code>                unanswered -= 1</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>546</td><td><code>                live += 1</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>547</td><td><code>                report.peak = std.num.max(report.peak, live)</code></td><td>`std.num.max`: Devuelve el mayor de dos números.</td></tr>
+<tr><td>548</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>549</td><td><code>            match step {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>550</td><td><code>                Step.Done | Step.Blocked =&gt; continue,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>551</td><td><code>                Step.Eof =&gt; report.judge(id, streams[id].io.rx.view_of(), want),</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>552</td><td><code>                Step.Failed(error) =&gt; {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>553</td><td><code>                    if after is Phase.Streaming { report.premature += 1 } else { report.errors += 1 }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>554</td><td><code>                    report.note(&quot;stream $id failed: $error&quot;)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>555</td><td><code>                },</code></td><td>—</td></tr>
+<tr><td>556</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>557</td><td><code>            if after is Phase.Streaming { live -= 1 } else { unanswered -= 1 }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>558</td><td><code>            drop_fd(id, mut fds, mut poller)</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>559</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>560</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>561</td><td><code>    report.elapsed_ms = (std.sys.Clock.now() - start) / 1_000_000</code></td><td>`std.sys.Clock.now`: Lee el instante actual del reloj del sistema. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades.</td></tr>
+<tr><td>562</td><td><code>    report</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>563</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-self_test-l568">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>self_test</code> <span class="fn-summary-text">(L568–L627) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+6)</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>plan: Plan</code>, <code>workers: u64</code> · <strong>Qué devuelve:</strong> <code>u8</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:http.client.HostLookup</code> — Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Clock</code> — Permite consultar el reloj del sistema para medir tiempos o caducidades.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Random</code> — Solicita bytes aleatorios del generador del sistema operativo.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.TlsRoots</code> — Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.sys.Stdio</code> — Permite leer o escribir texto en la entrada/salida estándar de la consola.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.tasks.Tasks</code> — Usa el planificador de tareas concurrentes de Blood.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><a href="#llm_gateway-check_descriptors-l99"><code>check_descriptors</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>http.client.HostLookup.prewarm</code> <span class="badge badge-rojo">🔴 ROJO</span> — Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</li>
+<li><a href="#llm_gateway-open_pool-l184"><code>open_pool</code></a> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Función definida en este fichero.</li>
+<li><code>pool.release</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Net.listen</code> <span class="badge badge-rojo">🔴 ROJO</span> — Pone un socket a escuchar conexiones de red entrantes en un puerto.</li>
+<li><code>std.sys.SocketAddr.localhost</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-explain-l88"><code>explain</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Net.close_quiet</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Cierra un descriptor de socket ignorando errores de cierre.</li>
+<li><code>std.sys.Net.local_port</code> <span class="badge badge-verde">🟢 VERDE</span> — Consulta el puerto local asignado a un socket de red.</li>
+<li><a href="#llm_gateway-bind_gateway-l194"><code>bind_gateway</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>handle.release</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>srv.port</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sync.Atomic.new</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Crea una variable atómica segura para compartir entre tareas concurrentes.</li>
+<li><a href="#llm_gateway-run_upstream-l371"><code>run_upstream</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>handle.shutdown</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-drive-l505"><code>drive</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><a href="#llm_gateway-run_gateway-l203"><code>run_gateway</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>driver.join_ok</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>stop.store</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>upstream.join_ok</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>gateway_fault.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>upstream_fault.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>line.push</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Stdio.eprintln</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Imprime una línea de texto en la salida estándar de errores (stderr).</li>
+<li><code>report.first_error.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Stdio.write_out</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Escribe texto en la salida estándar (consola).</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>568</td><td><code>priv fn self_test(plan: Plan, workers: u64) -&gt; u8</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>569</td><td><code>    needs { http.client.HostLookup, std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.TlsRoots, std.sys.Stdio, std.tasks.Tasks }</code></td><td>`http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS). · `std.sys.TlsRoots`: Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS. · `std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · `std.sys.Random`: Solicita bytes aleatorios del generador del sistema operativo. · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse.</td></tr>
+<tr><td>570</td><td><code>    fails { Stop }</code></td><td>Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>571</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>572</td><td><code>    // Each stream holds four sockets here: both ends of client to gateway and of gateway to upstream.</code></td><td>—</td></tr>
+<tr><td>573</td><td><code>    check_descriptors(plan.streams * 4 + SPARE_DESCRIPTORS)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>574</td><td><code>    http.client.HostLookup.prewarm([&quot;localhost&quot;, &quot;127.0.0.1&quot;]) catch {</code></td><td>`http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</td></tr>
+<tr><td>575</td><td><code>        _ =&gt; fail Stop { message: &quot;could not resolve localhost&quot; },</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>576</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>577</td><td><code>    let pool = open_pool(plan.streams, workers)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>578</td><td><code>    defer pool.release()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>579</td><td><code>    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(0u16), std.sys.ListenOptions { backlog: 4096 }) catch {</code></td><td>`std.sys.Net.listen`: Pone un socket a escuchar conexiones de red entrantes en un puerto. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>580</td><td><code>        e =&gt; fail Stop { message: &quot;could not start the test upstream: ${explain(e)}&quot; },</code></td><td>Llama a `explain` (definida en este fichero).</td></tr>
+<tr><td>581</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>582</td><td><code>    defer std.sys.Net.close_quiet(move listener)</code></td><td>`std.sys.Net.close_quiet`: Cierra un descriptor de socket ignorando errores de cierre. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>583</td><td><code>    let upstream_port = std.sys.Net.local_port(listener) catch {</code></td><td>`std.sys.Net.local_port`: Consulta el puerto local asignado a un socket de red. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>584</td><td><code>        e =&gt; fail Stop { message: &quot;could not start the test upstream: ${explain(e)}&quot; },</code></td><td>Llama a `explain` (definida en este fichero).</td></tr>
+<tr><td>585</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>586</td><td><code>    let (srv, handle) = bind_gateway(0u16, plan.streams)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>587</td><td><code>    defer handle.release()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>588</td><td><code>    let port = srv.port()</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>589</td><td><code>    let stop: std.sync.Atomic&lt;bool&gt; = std.sync.Atomic.new&lt;bool&gt;(false)</code></td><td>`std.sync.Atomic.new`: Crea una variable atómica segura para compartir entre tareas concurrentes. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>591</td><td><code>    let (report, gateway_fault, upstream_fault): (Report, str, str) = scope {</code></td><td>Lanza tareas concurrentes estructuradas dentro de un ámbito que espera a que terminen. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>592</td><td><code>        let upstream = fork {</code></td><td>Lanza tareas concurrentes estructuradas dentro de un ámbito que espera a que terminen. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>593</td><td><code>            let fault: str = try { run_upstream(listener, plan, stop)?; &quot;&quot; } catch { e =&gt; explain(e) }</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>594</td><td><code>            fault</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>595</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>596</td><td><code>        let driver = fork {</code></td><td>Lanza tareas concurrentes estructuradas dentro de un ámbito que espera a que terminen. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>597</td><td><code>            defer handle.shutdown()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>598</td><td><code>            let seen: Report = try { drive(port, plan)? } catch {</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>599</td><td><code>                e =&gt; Report { errors: plan.streams, first_error: explain(e) },</code></td><td>Llama a `explain` (definida en este fichero).</td></tr>
+<tr><td>600</td><td><code>            }</code></td><td>—</td></tr>
+<tr><td>601</td><td><code>            seen</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>602</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>603</td><td><code>        // A host name rather than 127.0.0.1, because the cache never stores IP literals.</code></td><td>—</td></tr>
+<tr><td>604</td><td><code>        let fault: str = try { run_gateway(move srv, pool, &quot;http://localhost:$upstream_port&quot;, plan.streams)?; &quot;&quot; } catch {</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>605</td><td><code>            Stop { message } =&gt; message,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>606</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>607</td><td><code>        let seen = driver.join_ok()</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>608</td><td><code>        stop.store(true, std.sync.Ordering.Release)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>609</td><td><code>        (seen, fault, upstream.join_ok())</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>610</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>612</td><td><code>    let faulted = gateway_fault.len() &gt; 0 || upstream_fault.len() &gt; 0</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>613</td><td><code>    let passed = !faulted &amp;&amp; report.completed == plan.streams &amp;&amp; report.peak == plan.streams</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>614</td><td><code>    let verdict = if passed { &quot;PASS&quot; } else { &quot;FAIL&quot; }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>615</td><td><code>    let line = &quot;$verdict streams=${plan.streams} peak=${report.peak} workers=$workers elapsed_ms=${report.elapsed_ms} chunks_each=${plan.chunks}&quot;</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>616</td><td><code>    if !passed {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>617</td><td><code>        line.push(&quot; completed=${report.completed} errors=${report.errors} premature=${report.premature}&quot;)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>618</td><td><code>        if gateway_fault.len() &gt; 0 { std.sys.Stdio.eprintln(&quot;llm-gateway: $gateway_fault&quot;) }</code></td><td>`std.sys.Stdio.eprintln`: Imprime una línea de texto en la salida estándar de errores (stderr). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>619</td><td><code>        if upstream_fault.len() &gt; 0 { std.sys.Stdio.eprintln(&quot;llm-gateway: the test upstream stopped: $upstream_fault&quot;) }</code></td><td>`std.sys.Stdio.eprintln`: Imprime una línea de texto en la salida estándar de errores (stderr). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>620</td><td><code>        if report.first_error.len() &gt; 0 { std.sys.Stdio.eprintln(&quot;llm-gateway: first error: ${report.first_error}&quot;) }</code></td><td>`std.sys.Stdio.eprintln`: Imprime una línea de texto en la salida estándar de errores (stderr). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>621</td><td><code>        if report.completed == plan.streams &amp;&amp; report.peak &lt; plan.streams {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>622</td><td><code>            std.sys.Stdio.eprintln(&quot;llm-gateway: early streams ended before the last one opened, so raise --duration-ms&quot;)</code></td><td>`std.sys.Stdio.eprintln`: Imprime una línea de texto en la salida estándar de errores (stderr). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola.</td></tr>
+<tr><td>623</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>624</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>625</td><td><code>    let _ = try std.sys.Stdio.write_out(&quot;$line\n&quot;)</code></td><td>`std.sys.Stdio.write_out`: Escribe texto en la salida estándar (consola). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>626</td><td><code>    if passed { 0 } else { 1 }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>627</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-serve-l630">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>serve</code> <span class="fn-summary-text">(L630–L652) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+6)</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>args: Cli</code>, <code>workers: u64</code> · <strong>Qué devuelve:</strong> <code>u8</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:http.client.HostLookup</code> — Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Clock</code> — Permite consultar el reloj del sistema para medir tiempos o caducidades.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Random</code> — Solicita bytes aleatorios del generador del sistema operativo.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.TlsRoots</code> — Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.sys.Stdio</code> — Permite leer o escribir texto en la entrada/salida estándar de la consola.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.tasks.Tasks</code> — Usa el planificador de tareas concurrentes de Blood.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>args.upstream.clone</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>given.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.parse_url</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-check_descriptors-l99"><code>check_descriptors</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>http.client.HostLookup.prewarm</code> <span class="badge badge-rojo">🔴 ROJO</span> — Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</li>
+<li><code>url.host.clone</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-open_pool-l184"><code>open_pool</code></a> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Función definida en este fichero.</li>
+<li><code>pool.release</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-bind_gateway-l194"><code>bind_gateway</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>handle.release</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.origin</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>std.sys.Stdio.eprintln</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Imprime una línea de texto en la salida estándar de errores (stderr).</li>
+<li><code>srv.port</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-run_gateway-l203"><code>run_gateway</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>630</td><td><code>priv fn serve(args: Cli, workers: u64) -&gt; u8</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>631</td><td><code>    needs { http.client.HostLookup, std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.TlsRoots, std.sys.Stdio, std.tasks.Tasks }</code></td><td>`http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS). · `std.sys.TlsRoots`: Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS. · `std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · `std.sys.Random`: Solicita bytes aleatorios del generador del sistema operativo. · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse.</td></tr>
+<tr><td>632</td><td><code>    fails { Stop }</code></td><td>Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>633</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>634</td><td><code>    let given = args.upstream.clone() ?? &quot;&quot;</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>635</td><td><code>    if given.len() == 0 { fail Stop { message: &quot;--serve needs --upstream, such as http://127.0.0.1:9000&quot; } }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>636</td><td><code>    let url = http.parse_url(given) catch {</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>637</td><td><code>        http.BadUrl { .. } =&gt; fail Stop { message: &quot;--upstream $given is not an http or https URL&quot; },</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>638</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>639</td><td><code>    if url.target != &quot;/&quot; { fail Stop { message: &quot;--upstream takes an origin without a path, got $given&quot; } }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>640</td><td><code>    check_descriptors(args.streams * 2 + SPARE_DESCRIPTORS)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>641</td><td><code>    http.client.HostLookup.prewarm([url.host.clone()]) catch {</code></td><td>`http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</td></tr>
+<tr><td>642</td><td><code>        _ =&gt; fail Stop { message: &quot;could not resolve ${url.host}&quot; },</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>643</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>644</td><td><code>    let pool = open_pool(args.streams, workers)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>645</td><td><code>    defer pool.release()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>646</td><td><code>    let (srv, handle) = bind_gateway(args.port, args.streams)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>647</td><td><code>    defer handle.release()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>648</td><td><code>    let origin = http.origin(url)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>649</td><td><code>    std.sys.Stdio.eprintln(&quot;llm-gateway: serving http://127.0.0.1:${srv.port()} from $origin with $workers workers, up to ${args.streams} streams&quot;)</code></td><td>`std.sys.Stdio.eprintln`: Imprime una línea de texto en la salida estándar de errores (stderr). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola.</td></tr>
+<tr><td>650</td><td><code>    run_gateway(move srv, pool, origin, args.streams)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo.</td></tr>
+<tr><td>651</td><td><code>    0</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>652</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-run-l654">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>run</code> <span class="fn-summary-text">(L654–L673) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+7)</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>args: Cli</code> · <strong>Qué devuelve:</strong> <code>u8</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:http.client.HostLookup</code> — Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Net</code> — Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Poll</code> — Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Clock</code> — Permite consultar el reloj del sistema para medir tiempos o caducidades.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.Random</code> — Solicita bytes aleatorios del generador del sistema operativo.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>needs:std.sys.TlsRoots</code> — Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.sys.Stdio</code> — Permite leer o escribir texto en la entrada/salida estándar de la consola.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.tasks.Tasks</code> — Usa el planificador de tareas concurrentes de Blood.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:Stop</code> — sin traducir</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>provides:http.client.HostLookup.Cached(HOST_TTL_NS)</code> — Provee resolución DNS con caché temporal para evitar consultas repetidas.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><a href="#llm_gateway-resolve_workers-l166"><code>resolve_workers</code></a> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Función definida en este fichero.</li>
+<li><code>http.client.HostLookup.Cached</code> <span class="badge badge-rojo">🔴 ROJO</span> — Provee resolución DNS con caché temporal para evitar consultas repetidas.</li>
+<li><a href="#llm_gateway-serve-l630"><code>serve</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><a href="#llm_gateway-self_test-l568"><code>self_test</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><a href="#llm_gateway-plan_from-l61"><code>plan_from</code></a> <span class="badge badge-verde">🟢 VERDE</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>654</td><td><code>priv fn run(args: Cli) -&gt; u8</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>655</td><td><code>    needs { http.client.HostLookup, std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.TlsRoots, std.sys.Stdio, std.tasks.Tasks }</code></td><td>`http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS). · `std.sys.TlsRoots`: Lee el almacén de certificados raíz TLS del sistema para validar conexiones HTTPS. · `std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · `std.sys.Random`: Solicita bytes aleatorios del generador del sistema operativo. · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · `std.sys.Clock`: Permite consultar el reloj del sistema para medir tiempos o caducidades. · `std.sys.Poll`: Usa el multiplexor de eventos de E/S del sistema operativo (epoll/kqueue) para vigilar sockets. · `std.sys.Net`: Accede a la red del sistema operativo (sockets TCP/UDP, conexiones entrantes o salientes). · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse.</td></tr>
+<tr><td>656</td><td><code>    fails { Stop }</code></td><td>Declara los errores tipados que esta función puede devolver si algo sale mal.</td></tr>
+<tr><td>657</td><td><code>{</code></td><td>—</td></tr>
+<tr><td>658</td><td><code>    if args.serve &amp;&amp; args.self_test { fail Stop { message: &quot;--serve and --self-test cannot be combined&quot; } }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>659</td><td><code>    if args.streams == 0 || args.streams &gt; MAX_STREAMS {</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>660</td><td><code>        fail Stop { message: &quot;--streams must be 1 to $MAX_STREAMS, got ${args.streams}&quot; }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>661</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>662</td><td><code>    // The reactor and the task that joins the workers. The self-test adds its upstream and driver.</code></td><td>—</td></tr>
+<tr><td>663</td><td><code>    let blocking: u64 = if args.serve { 2 } else { 4 }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>664</td><td><code>    let workers = resolve_workers(args.workers, blocking)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>665</td><td><code>    try {</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>666</td><td><code>        provide { http.client.HostLookup.Cached(HOST_TTL_NS) } {</code></td><td>`http.client.HostLookup.Cached`: Provee resolución DNS con caché temporal para evitar consultas repetidas. · `http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS). · Inyecta una implementación concreta de uno o varios servicios para todo el bloque de código interior.</td></tr>
+<tr><td>667</td><td><code>            if args.serve { serve(args, workers)? } else { self_test(plan_from(args)?, workers)? }</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>668</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>669</td><td><code>    } catch {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>670</td><td><code>        std.sys.IoError { kind, .. } =&gt; fail Stop { message: &quot;could not start the host cache: $kind&quot; },</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</td></tr>
+<tr><td>671</td><td><code>        Stop { message } =&gt; fail Stop { message },</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>672</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>673</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-main-l675">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>main</code> <span class="fn-summary-text">(L675–L685) · needs:std.sys.Host, provides:http.client.HostLookup.Dns, provides:std.tasks.Tasks.Live</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> ninguno · <strong>Qué devuelve:</strong> <code>u8</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:std.sys.Host</code> — Permite resolver nombres de dominio (DNS) a direcciones IP a través del sistema.</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>provides:http.client.HostLookup.Dns</code> — Provee resolución DNS real para el cliente HTTP.</li>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>provides:std.tasks.Tasks.Live</code> — Provee el ejecutor real de tareas concurrentes en hilos del sistema.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>cli.try_parse_env_as</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>cli.report</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-run-l654"><code>run</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>std.sys.Stdio.eprintln</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Imprime una línea de texto en la salida estándar de errores (stderr).</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>675</td><td><code>pub fn main() -&gt; u8 needs { std.sys.Host } {</code></td><td>`std.sys.Host`: Permite resolver nombres de dominio (DNS) a direcciones IP a través del sistema. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Hace visible esta función, tipo o constante fuera de su módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>676</td><td><code>    provide { http.client.HostLookup.Dns, std.tasks.Tasks.Live } {</code></td><td>`http.client.HostLookup.Dns`: Provee resolución DNS real para el cliente HTTP. · `http.client.HostLookup`: Resuelve nombres de servidor remoto para el cliente HTTP (consultas DNS). · `std.tasks.Tasks.Live`: Provee el ejecutor real de tareas concurrentes en hilos del sistema. · `std.tasks.Tasks`: Usa el planificador de tareas concurrentes de Blood. · Inyecta una implementación concreta de uno o varios servicios para todo el bloque de código interior.</td></tr>
+<tr><td>677</td><td><code>        let args: Cli = try { cli.try_parse_env_as&lt;Cli&gt;(&quot;llm-gateway&quot;, &quot;&quot;)? } catch { u =&gt; return cli.report(u) }</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>678</td><td><code>        try { run(args)? } catch {</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>679</td><td><code>            Stop { message } =&gt; {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>680</td><td><code>                std.sys.Stdio.eprintln(&quot;llm-gateway: $message&quot;)</code></td><td>`std.sys.Stdio.eprintln`: Imprime una línea de texto en la salida estándar de errores (stderr). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola.</td></tr>
+<tr><td>681</td><td><code>                2</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>682</td><td><code>            },</code></td><td>—</td></tr>
+<tr><td>683</td><td><code>        }</code></td><td>—</td></tr>
+<tr><td>684</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>685</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-test_cli-l687">
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>test_cli</code> <span class="fn-summary-text">(L687–L699) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>duration_ms: u64</code>, <code>chunks: Option&lt;u64&gt;</code>, <code>interval_ms: Option&lt;u64&gt;</code> · <strong>Qué devuelve:</strong> <code>Cli</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong> ninguna llamada</p>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>687</td><td><code>priv fn test_cli(duration_ms: u64, chunks: Option&lt;u64&gt;, interval_ms: Option&lt;u64&gt;) -&gt; Cli {</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>688</td><td><code>    Cli {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>689</td><td><code>        self_test: false,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>690</td><td><code>        serve: false,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>691</td><td><code>        streams: 1024,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>692</td><td><code>        duration_ms,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>693</td><td><code>        interval_ms,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>694</td><td><code>        chunks,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>695</td><td><code>        workers: 0,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>696</td><td><code>        upstream: .None,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>697</td><td><code>        port: 8080,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>698</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>699</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="llm_gateway-test_request-l732">
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>test_request</code> <span class="fn-summary-text">(L732–L744) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>route: u32</code>, <code>raw: str</code> · <strong>Qué devuelve:</strong> <code>Option&lt;http.ClientRequest&gt;</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.bytes.Bytes.with_capacity</code> <span class="badge badge-verde">🟢 VERDE</span> — Reserva un búfer de bytes en memoria con capacidad inicial para `n` bytes.</li>
+<li><code>raw.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>rx.push_str</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.next_request</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>rx.view_of</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>rx.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><code>http.Request.from_wire</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+<li><a href="#llm_gateway-upstream_request-l144"><code>upstream_request</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>732</td><td><code>priv fn test_request(route: u32, raw: str) -&gt; Option&lt;http.ClientRequest&gt; {</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>733</td><td><code>    let rx: std.bytes.Bytes = std.bytes.Bytes.with_capacity(raw.len())</code></td><td>`std.bytes.Bytes.with_capacity`: Reserva un búfer de bytes en memoria con capacidad inicial para `n` bytes. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>734</td><td><code>    rx.push_str(raw)</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>735</td><td><code>    let scan: u64 = 0u64</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>736</td><td><code>    match http.next_request(rx.view_of(), mut scan, rx.len()) {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>737</td><td><code>        http.Parsed.Whole { req: wire } =&gt; {</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>738</td><td><code>            let req: http.Request = http.Request.from_wire(wire, move rx)</code></td><td>Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>739</td><td><code>            let res: Option&lt;http.ClientRequest&gt; = try upstream_request(&quot;http://127.0.0.1:9000&quot;, route, req)</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>740</td><td><code>            res</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>741</td><td><code>        },</code></td><td>—</td></tr>
+<tr><td>742</td><td><code>        _ =&gt; .None,</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>743</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>744</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+</section>
+<footer class="card"><h2>Cierre y cobertura</h2>
+<h3>Líneas sin traducir (118)</h3><ul>
+<li>L64 (<code>plan_from</code>): <code>fail Stop { message: &quot;--duration-ms must be 1 to $MAX_DURATION_MS, got $duration&quot; }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L67 (<code>plan_from</code>): <code>fail Stop { message: &quot;--chunks and --interval-ms must be at least 1&quot; }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L70 (<code>plan_from</code>): <code>(.Some(k), .Some(ms)) =&gt; (k, ms),</code> — <span class="untranslated">sin traducir</span></li>
+<li>L73 (<code>plan_from</code>): <code>(.None, .None) =&gt; {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L79 (<code>plan_from</code>): <code>fail Stop { message: &quot;tokens would be $interval_ms ms apart, above the $MAX_INTERVAL_MS ms this gateway&#x27;s idle limit allows&quot; }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L82 (<code>plan_from</code>): <code>fail Stop { message: &quot;$chunks tokens every $interval_ms ms would run for more than a day&quot; }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L84 (<code>plan_from</code>): <code>Plan { streams: args.streams, chunks, interval_ns: interval_ms * 1_000_000 }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L91 (<code>explain</code>): <code>&quot;$e, so raise the limit, for example with `ulimit -n 8192`&quot;</code> — <span class="untranslated">sin traducir</span></li>
+<li>L92 (<code>explain</code>): <code>} else {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L93 (<code>explain</code>): <code>&quot;$e&quot;</code> — <span class="untranslated">sin traducir</span></li>
+<li>L101 (<code>check_descriptors</code>): <code>defer {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L125 (<code>handle</code>): <code>} else {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L137 (<code>handle</code>): <code>} catch {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L150 (<code>upstream_request</code>): <code>} else {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L154 (<code>upstream_request</code>): <code>} else {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L161 (<code>upstream_request</code>): <code>out.with_timeout(http.ClientTimeout.streaming())</code> — <span class="untranslated">sin traducir</span></li>
+<li>L169 (<code>resolve_workers</code>): <code>fail Stop { message: &quot;--workers $wanted is above this host&#x27;s limit of $limit&quot; }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L173 (<code>resolve_workers</code>): <code>wanted</code> — <span class="untranslated">sin traducir</span></li>
+<li>L174 (<code>resolve_workers</code>): <code>} else {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L179 (<code>resolve_workers</code>): <code>fail Stop { message: &quot;$workers workers and $blocking other tasks need more than this host&#x27;s $threads threads&quot; }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L181 (<code>resolve_workers</code>): <code>workers</code> — <span class="untranslated">sin traducir</span></li>
+<li>L186 (<code>open_pool</code>): <code>offload: http.server.OffloadOptions { max_in_flight: streams + 64 },</code> — <span class="untranslated">sin traducir</span></li>
+<li>L187 (<code>open_pool</code>): <code>workers,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L189 (<code>open_pool</code>): <code>http.server.WorkerPool.new(config) catch {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L190 (<code>open_pool</code>): <code>http.server.WorkerLimitExceeded { requested, limit } =&gt; fail Stop { message: &quot;$requested workers is above this host&#x27;s limit of $limit&quot; },</code> — <span class="untranslated">sin traducir</span></li>
+<li>L208 (<code>run_gateway</code>): <code>client: http.client.ClientReactorConfig.default().with_allow_http(true).with_allow_private_ips(true),</code> — <span class="untranslated">sin traducir</span></li>
+<li>L209 (<code>run_gateway</code>): <code>max_in_flight: streams + 64,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L214 (<code>run_gateway</code>): <code>defer pool.close()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L219 (<code>run_gateway</code>): <code>&quot;&quot;</code> — <span class="untranslated">sin traducir</span></li>
+<li>L220 (<code>run_gateway</code>): <code>} catch {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L222 (<code>run_gateway</code>): <code>_ =&gt; &quot;two routes conflict&quot;,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L226 (<code>run_gateway</code>): <code>pool.close()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L227 (<code>run_gateway</code>): <code>workers.join_ok()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L228 (<code>run_gateway</code>): <code>ended</code> — <span class="untranslated">sin traducir</span></li>
+<li>L259 (<code>Conn</code>): <code>.Err(e) =&gt; Step.of_error(e),</code> — <span class="untranslated">sin traducir</span></li>
+<li>L265 (<code>Conn</code>): <code>while c.sent &lt; c.tx.len() {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L267 (<code>Conn</code>): <code>.Ok(n) =&gt; { c.sent += n },</code> — <span class="untranslated">sin traducir</span></li>
+<li>L268 (<code>Conn</code>): <code>.Err(e) =&gt; return Step.of_error(e),</code> — <span class="untranslated">sin traducir</span></li>
+<li>L271 (<code>Conn</code>): <code>c.tx.clear()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L272 (<code>Conn</code>): <code>c.sent = 0</code> — <span class="untranslated">sin traducir</span></li>
+<li>L273 (<code>Conn</code>): <code>Step.Done</code> — <span class="untranslated">sin traducir</span></li>
+<li>L333 (<code>Reply</code>): <code>r.next += 1</code> — <span class="untranslated">sin traducir</span></li>
+<li>L345 (<code>pump</code>): <code>return</code> — <span class="untranslated">sin traducir</span></li>
+<li>L348 (<code>pump</code>): <code>replies[slot].blocked = blocked</code> — <span class="untranslated">sin traducir</span></li>
+<li>L357 (<code>accept_all</code>): <code>loop {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L360 (<code>accept_all</code>): <code>.Err(e) =&gt; {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L362 (<code>accept_all</code>): <code>fail e</code> — <span class="untranslated">sin traducir</span></li>
+<li>L365 (<code>accept_all</code>): <code>replies.push(Reply {})</code> — <span class="untranslated">sin traducir</span></li>
+<li>L384 (<code>run_upstream</code>): <code>while !stop.load(std.sync.Ordering.Acquire) {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L386 (<code>run_upstream</code>): <code>while timers.pop_due(now) is .Some(slot) {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L388 (<code>run_upstream</code>): <code>replies[slot].push_token(plan.chunks)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L391 (<code>run_upstream</code>): <code>timers.set(slot, .Some(replies[slot].first_ns + replies[slot].next * plan.interval_ns))</code> — <span class="untranslated">sin traducir</span></li>
+<li>L402 (<code>run_upstream</code>): <code>continue</code> — <span class="untranslated">sin traducir</span></li>
+<li>L408 (<code>run_upstream</code>): <code>match step {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L409 (<code>run_upstream</code>): <code>Step.Blocked =&gt; continue,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L410 (<code>run_upstream</code>): <code>Step.Done =&gt; {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L413 (<code>run_upstream</code>): <code>timers.set(slot, .Some(replies[slot].first_ns))</code> — <span class="untranslated">sin traducir</span></li>
+<li>L414 (<code>run_upstream</code>): <code>replies[slot].io.tx.push_str(&quot;HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n&quot;)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L460 (<code>Report</code>): <code>_ =&gt; {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L461 (<code>Report</code>): <code>r.premature += 1</code> — <span class="untranslated">sin traducir</span></li>
+<li>L462 (<code>Report</code>): <code>r.note(&quot;stream $id closed after ${rx.len()} bytes, before its reply ended&quot;)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L463 (<code>Report</code>): <code>return</code> — <span class="untranslated">sin traducir</span></li>
+<li>L467 (<code>Report</code>): <code>r.completed += 1</code> — <span class="untranslated">sin traducir</span></li>
+<li>L468 (<code>Report</code>): <code>} else {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L469 (<code>Report</code>): <code>r.errors += 1</code> — <span class="untranslated">sin traducir</span></li>
+<li>L470 (<code>Report</code>): <code>r.note(&quot;stream $id got HTTP ${reply.status} with a ${reply.body.len()} byte body, expected 200 with ${want.len()} bytes of tokens&quot;)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L480 (<code>Stream</code>): <code>return sent</code> — <span class="untranslated">sin traducir</span></li>
+<li>L484 (<code>Stream</code>): <code>s.phase = Phase.Streaming</code> — <span class="untranslated">sin traducir</span></li>
+<li>L486 (<code>Stream</code>): <code>got</code> — <span class="untranslated">sin traducir</span></li>
+<li>L499 (<code>dial</code>): <code>io.tx.push_str(&quot;GET /v1/stream?id=${streams.len()} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n&quot;)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L522 (<code>drive</code>): <code>while report.settled() &lt; plan.streams {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L526 (<code>drive</code>): <code>report.errors += stuck</code> — <span class="untranslated">sin traducir</span></li>
+<li>L527 (<code>drive</code>): <code>report.note(&quot;$stuck streams were still unfinished ${GRACE_NS / 1_000_000_000} s after their last token was due&quot;)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L528 (<code>drive</code>): <code>break</code> — <span class="untranslated">sin traducir</span></li>
+<li>L530 (<code>drive</code>): <code>while streams.len() &lt; plan.streams &amp;&amp; unanswered &lt; RAMP_WINDOW {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L532 (<code>drive</code>): <code>unanswered += 1</code> — <span class="untranslated">sin traducir</span></li>
+<li>L545 (<code>drive</code>): <code>unanswered -= 1</code> — <span class="untranslated">sin traducir</span></li>
+<li>L546 (<code>drive</code>): <code>live += 1</code> — <span class="untranslated">sin traducir</span></li>
+<li>L549 (<code>drive</code>): <code>match step {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L550 (<code>drive</code>): <code>Step.Done | Step.Blocked =&gt; continue,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L551 (<code>drive</code>): <code>Step.Eof =&gt; report.judge(id, streams[id].io.rx.view_of(), want),</code> — <span class="untranslated">sin traducir</span></li>
+<li>L552 (<code>drive</code>): <code>Step.Failed(error) =&gt; {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L554 (<code>drive</code>): <code>report.note(&quot;stream $id failed: $error&quot;)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L562 (<code>drive</code>): <code>report</code> — <span class="untranslated">sin traducir</span></li>
+<li>L575 (<code>self_test</code>): <code>_ =&gt; fail Stop { message: &quot;could not resolve localhost&quot; },</code> — <span class="untranslated">sin traducir</span></li>
+<li>L578 (<code>self_test</code>): <code>defer pool.release()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L587 (<code>self_test</code>): <code>defer handle.release()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L594 (<code>self_test</code>): <code>fault</code> — <span class="untranslated">sin traducir</span></li>
+<li>L597 (<code>self_test</code>): <code>defer handle.shutdown()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L601 (<code>self_test</code>): <code>seen</code> — <span class="untranslated">sin traducir</span></li>
+<li>L605 (<code>self_test</code>): <code>Stop { message } =&gt; message,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L608 (<code>self_test</code>): <code>stop.store(true, std.sync.Ordering.Release)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L609 (<code>self_test</code>): <code>(seen, fault, upstream.join_ok())</code> — <span class="untranslated">sin traducir</span></li>
+<li>L617 (<code>self_test</code>): <code>line.push(&quot; completed=${report.completed} errors=${report.errors} premature=${report.premature}&quot;)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L637 (<code>serve</code>): <code>http.BadUrl { .. } =&gt; fail Stop { message: &quot;--upstream $given is not an http or https URL&quot; },</code> — <span class="untranslated">sin traducir</span></li>
+<li>L642 (<code>serve</code>): <code>_ =&gt; fail Stop { message: &quot;could not resolve ${url.host}&quot; },</code> — <span class="untranslated">sin traducir</span></li>
+<li>L645 (<code>serve</code>): <code>defer pool.release()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L647 (<code>serve</code>): <code>defer handle.release()</code> — <span class="untranslated">sin traducir</span></li>
+<li>L651 (<code>serve</code>): <code>0</code> — <span class="untranslated">sin traducir</span></li>
+<li>L660 (<code>run</code>): <code>fail Stop { message: &quot;--streams must be 1 to $MAX_STREAMS, got ${args.streams}&quot; }</code> — <span class="untranslated">sin traducir</span></li>
+<li>L669 (<code>run</code>): <code>} catch {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L671 (<code>run</code>): <code>Stop { message } =&gt; fail Stop { message },</code> — <span class="untranslated">sin traducir</span></li>
+<li>L679 (<code>main</code>): <code>Stop { message } =&gt; {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L681 (<code>main</code>): <code>2</code> — <span class="untranslated">sin traducir</span></li>
+<li>L688 (<code>test_cli</code>): <code>Cli {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L689 (<code>test_cli</code>): <code>self_test: false,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L690 (<code>test_cli</code>): <code>serve: false,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L691 (<code>test_cli</code>): <code>streams: 1024,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L692 (<code>test_cli</code>): <code>duration_ms,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L693 (<code>test_cli</code>): <code>interval_ms,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L694 (<code>test_cli</code>): <code>chunks,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L695 (<code>test_cli</code>): <code>workers: 0,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L696 (<code>test_cli</code>): <code>upstream: .None,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L697 (<code>test_cli</code>): <code>port: 8080,</code> — <span class="untranslated">sin traducir</span></li>
+<li>L734 (<code>test_request</code>): <code>rx.push_str(raw)</code> — <span class="untranslated">sin traducir</span></li>
+<li>L737 (<code>test_request</code>): <code>http.Parsed.Whole { req: wire } =&gt; {</code> — <span class="untranslated">sin traducir</span></li>
+<li>L740 (<code>test_request</code>): <code>res</code> — <span class="untranslated">sin traducir</span></li>
+<li>L742 (<code>test_request</code>): <code>_ =&gt; .None,</code> — <span class="untranslated">sin traducir</span></li>
+</ul>
+</footer></body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Clear — ejemplos/c-library/main.blood</title>
+<style>
+    :root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+            --verde:#2ea043; --ambar:#d29922; --rojo:#f85149; --accent:#58a6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--bg); color:var(--text);
+           font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; max-width:1120px; margin-inline:auto; }
+    h1,h2,h3 { margin:0 0 12px; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#1f2630; padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+    .meta { display:flex; flex-wrap:wrap; gap:14px; color:var(--muted); font-size:0.92em; margin-bottom:10px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:0.82em; }
+    .badge-verde { background:rgba(46,160,67,.18); color:#56d364; border:1px solid rgba(46,160,67,.45); }
+    .badge-ambar { background:rgba(210,153,34,.18); color:#e3b341; border:1px solid rgba(210,153,34,.45); }
+    .badge-rojo { background:rgba(248,81,73,.18); color:#ff7b72; border:1px solid rgba(248,81,73,.45); }
+    .badge-none { background:#21262d; color:var(--muted); border:1px solid var(--border); }
+    details.fn { background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+    details.fn > summary { cursor:pointer; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; list-style:none; }
+    details.fn > summary::-webkit-details-marker { display:none; }
+    details.fn[open] > summary { border-bottom:1px solid var(--border); }
+    .fn-body { padding:14px 16px; }
+    .fn-summary-text { color:var(--muted); font-size:0.9em; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.9em; }
+    th,td { border-top:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .untranslated { color:#ff7b72; font-weight:600; }
+    ul { margin:6px 0 10px 20px; padding:0; }
+    </style>
+</head>
+<body>
+<header class="card">
+<h1>Blood Clear — <code>ejemplos/c-library/main.blood</code></h1>
+<div class="meta">
+<span><strong>Namespace:</strong> <code>stats</code></span>
+<span><strong>Commit Blood:</strong> <code>c69945215f9fbb186d4158ba7a0a7e5def9183d8</code></span>
+</div>
+<p><strong>Resumen:</strong> 3 función(es), 1 servicio(s) externo(s) · Efectos: <code>Stats, std.sys.Stdio, std.sys.IoError</code> · Riesgo máximo: <span class="badge badge-rojo">🔴 ROJO</span></p>
+</header>
+<section class="card">
+<h2>Servicios externos</h2><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>extern service Stats</code> (L5–L8): Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado.</li>
+</ul></section>
+<section>
+<h2>Funciones</h2>
+<details class="fn" id="stats-count_above-l16" open>
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>count_above</code> <span class="fn-summary-text">(L16–L18) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>x: f64</code>, <code>mut a: Above</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong> ninguna llamada</p>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>16</td><td><code>fn count_above(x: f64, mut a: Above) {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>17</td><td><code>    if x &gt; a.limit { a.count += 1 }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
+<tr><td>18</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="stats-above_mean-l20" open>
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>above_mean</code> <span class="fn-summary-text">(L20–L24) · needs:Stats</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>xs: [f64]</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>needs:Stats</code> — Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>Stats.mean</code> <span class="badge badge-rojo">🔴 ROJO</span> — Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado.</li>
+<li><code>Stats.each</code> <span class="badge badge-rojo">🔴 ROJO</span> — Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado.</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>20</td><td><code>fn above_mean(xs: [f64]) -&gt; u64 needs { Stats } {</code></td><td>`Stats` (extern service): Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>21</td><td><code>    let a = Above { limit: Stats.mean(xs), count: 0 }</code></td><td>`Stats` (extern service): Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado. · Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>22</td><td><code>    Stats.each(xs, count_above, mut a)</code></td><td>`Stats` (extern service): Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
+<tr><td>23</td><td><code>    a.count</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>24</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="stats-main-l27" open>
+<summary><span class="badge badge-rojo">🔴 ROJO</span> <code>main</code> <span class="fn-summary-text">(L27–L32) · needs:std.sys.Stdio, fails:std.sys.IoError, provides:Stats</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> ninguno · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.sys.Stdio</code> — Permite leer o escribir texto en la entrada/salida estándar de la consola.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+<li><span class="badge badge-rojo">🔴 ROJO</span> <code>provides:Stats</code> — Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado.</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Stdio.write_out</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Escribe texto en la salida estándar (consola).</li>
+<li><code>Stats.mean</code> <span class="badge badge-rojo">🔴 ROJO</span> — Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado.</li>
+<li><a href="#stats-above_mean-l20"><code>above_mean</code></a> <span class="badge badge-rojo">🔴 ROJO</span> — Función definida en este fichero.</li>
+<li><code>xs.len</code> <span class="badge badge-none">sin clasificar</span> — sin traducir</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>27</td><td><code>pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal. · Hace visible esta función, tipo o constante fuera de su módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>28</td><td><code>    provide { Stats } {</code></td><td>`Stats` (extern service): Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado. · Inyecta una implementación concreta de uno o varios servicios para todo el bloque de código interior.</td></tr>
+<tr><td>29</td><td><code>        let xs: Vec&lt;f64&gt; = [2.0, 8.0, 5.0]</code></td><td>Crea una variable local y le asigna un valor.</td></tr>
+<tr><td>30</td><td><code>        std.sys.Stdio.write_out(&quot;mean ${Stats.mean(xs)}, with ${above_mean(xs)} of ${xs.len()} above it\n&quot;)?</code></td><td>`std.sys.Stdio.write_out`: Escribe texto en la salida estándar (consola). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · `Stats` (extern service): Declara funciones nativas externas (FFI/C) invocables desde Blood como un servicio tipado. · Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>31</td><td><code>    }</code></td><td>—</td></tr>
+<tr><td>32</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+</section>
+<footer class="card"><h2>Cierre y cobertura</h2>
+<h3>Líneas sin traducir (1)</h3><ul>
+<li>L23 (<code>above_mean</code>): <code>a.count</code> — <span class="untranslated">sin traducir</span></li>
+</ul>
+</footer></body></html>

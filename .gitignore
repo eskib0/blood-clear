@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+gramatica/libtree-sitter-blood.so
+gramatica/tree-sitter-blood/src/parser.c
+gramatica/tree-sitter-blood/src/grammar.json
+gramatica/tree-sitter-blood/src/node-types.json
+gramatica/tree-sitter-blood/src/tree_sitter/
+gramatica/tree-sitter-blood/binding.gyp
+gramatica/tree-sitter-blood/bindings/

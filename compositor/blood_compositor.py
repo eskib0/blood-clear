@@ -361,6 +361,22 @@ def componer_analisis(
         else:
             resumen_ef = "sin efectos declarados"
 
+        # Etiquetas de efecto canónicas para filtros HTML y buscador
+        efectos_tags: set[str] = set()
+        for ef in fn.get("efectos", []):
+            clase = ef.get("clase", "")
+            norm = _normalizar_id(ef.get("nombre", ""))
+            if clase == "extern_service" or norm in servicios_ext_nombres:
+                efectos_tags.update(nucleo.get("core.extern_service", {}).get("efectos", []))
+            else:
+                entry = _buscar_entrada(norm, nucleo, libreria)
+                if entry is not None:
+                    efectos_tags.update(entry.get("efectos", []))
+        for call in fn.get("llama_a", []):
+            entry = _buscar_entrada(call, nucleo, libreria)
+            if entry is not None:
+                efectos_tags.update(entry.get("efectos", []))
+
         funciones_compuestas.append(
             {
                 "slug": slug_por_idx[idx],
@@ -370,6 +386,7 @@ def componer_analisis(
                 "linea_inicio": fn["linea_inicio"],
                 "linea_fin": fn["linea_fin"],
                 "riesgo": riesgo_fn,
+                "efectos_tags": sorted(efectos_tags),
                 "parametros": fn.get("parametros", []),
                 "devuelve": fn.get("devuelve"),
                 "efectos": efectos_det,
@@ -550,6 +567,14 @@ def render_html(comp: dict[str, Any]) -> str:
     th { color:var(--muted); font-weight:600; }
     .untranslated { color:#ff7b72; font-weight:600; }
     ul { margin:6px 0 10px 20px; padding:0; }
+    .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+    .filtros button, .filtros select, .filtros input {
+      background:#0d1117; color:var(--text); border:1px solid var(--border);
+      border-radius:6px; padding:5px 10px; font-size:0.88em; cursor:pointer;
+    }
+    .filtros button.activo { border-color:var(--accent); color:var(--accent); }
+    .filtros input { cursor:text; min-width:190px; }
+    .contador { margin-left:auto; color:var(--muted); font-size:0.88em; }
     """
 
     def badge_html(riesgo: str | None) -> str:
@@ -593,9 +618,29 @@ def render_html(comp: dict[str, Any]) -> str:
     if not comp["funciones"]:
         partes.append('<div class="card">Sin funciones declaradas en este fichero.</div>')
     else:
+        todos_tags = sorted({t for fn in comp["funciones"] for t in fn.get("efectos_tags", [])})
+        opts = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in todos_tags)
+        partes.append(
+            '<div class="card filtros" id="barra-filtros">'
+            '<button type="button" data-riesgo="" class="activo">Todos</button>'
+            '<button type="button" data-riesgo="rojo">🔴 Rojo</button>'
+            '<button type="button" data-riesgo="ambar">🟡 Ámbar</button>'
+            '<button type="button" data-riesgo="verde">🟢 Verde</button>'
+            f'<select id="filtro-efecto" aria-label="Filtrar por efecto"><option value="">Todos los efectos</option>{opts}</select>'
+            '<input id="filtro-texto" type="search" placeholder="Buscar función o llamada...">'
+            f'<span class="contador" id="contador-fns">{n_fn} de {n_fn}</span>'
+            "</div>"
+        )
         for fn in comp["funciones"]:
             open_attr = " open" if n_fn <= 5 else ""
-            partes.append(f'<details class="fn" id="{esc(fn["slug"])}"{open_attr}>')
+            tags_attr = " ".join(fn.get("efectos_tags", []))
+            calls_attr = " ".join(c["nombre"] for c in fn.get("llamadas", []))
+            partes.append(
+                f'<details class="fn" id="{esc(fn["slug"])}" '
+                f'data-riesgo="{esc(fn["riesgo"])}" '
+                f'data-efectos="{esc(tags_attr)}" '
+                f'data-texto="{esc((fn["nombre"] + " " + calls_attr).lower())}"{open_attr}>'
+            )
             partes.append(
                 f"<summary>{badge_html(fn['riesgo'])} "
                 f"<code>{esc(fn['nombre'])}</code> "
@@ -670,7 +715,28 @@ def render_html(comp: dict[str, Any]) -> str:
                     '<span class="untranslated">sin traducir</span></li>'
                 )
             partes.append("</ul>")
-    partes.append("</footer></body></html>\n")
+    partes.append("</footer>")
+    if comp["funciones"]:
+        partes.append(
+            "<script>"
+            "(function(){var r='',ef=document.getElementById('filtro-efecto'),"
+            "tx=document.getElementById('filtro-texto'),ct=document.getElementById('contador-fns'),"
+            "btns=document.querySelectorAll('#barra-filtros button[data-riesgo]'),"
+            "fns=document.querySelectorAll('details.fn');"
+            "function aplicar(){var e=ef?ef.value:'',q=(tx?tx.value:'').trim().toLowerCase(),v=0;"
+            "fns.forEach(function(el){var ok=(!r||el.dataset.riesgo===r)&&"
+            "(!e||(el.dataset.efectos||'').split(' ').indexOf(e)!==-1)&&"
+            "(!q||(el.dataset.texto||'').indexOf(q)!==-1);"
+            "el.style.display=ok?'':'none';if(ok)v++;});"
+            "if(ct)ct.textContent=v+' de '+fns.length;}"
+            "btns.forEach(function(b){b.addEventListener('click',function(){"
+            "r=b.dataset.riesgo;btns.forEach(function(x){x.classList.toggle('activo',x===b);});aplicar();});});"
+            "if(ef)ef.addEventListener('change',aplicar);"
+            "if(tx)tx.addEventListener('input',aplicar);"
+            "})();"
+            "</script>"
+        )
+    partes.append("</body></html>\n")
     return "\n".join(partes)
 
 

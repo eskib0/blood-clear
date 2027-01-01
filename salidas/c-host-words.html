@@ -32,6 +32,14 @@
     th { color:var(--muted); font-weight:600; }
     .untranslated { color:#ff7b72; font-weight:600; }
     ul { margin:6px 0 10px 20px; padding:0; }
+    .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+    .filtros button, .filtros select, .filtros input {
+      background:#0d1117; color:var(--text); border:1px solid var(--border);
+      border-radius:6px; padding:5px 10px; font-size:0.88em; cursor:pointer;
+    }
+    .filtros button.activo { border-color:var(--accent); color:var(--accent); }
+    .filtros input { cursor:text; min-width:190px; }
+    .contador { margin-left:auto; color:var(--muted); font-size:0.88em; }
     </style>
 </head>
 <body>
@@ -49,7 +57,8 @@
 </ul></section>
 <section>
 <h2>Funciones</h2>
-<details class="fn" id="words-split_words-l10" open>
+<div class="card filtros" id="barra-filtros"><button type="button" data-riesgo="" class="activo">Todos</button><button type="button" data-riesgo="rojo">🔴 Rojo</button><button type="button" data-riesgo="ambar">🟡 Ámbar</button><button type="button" data-riesgo="verde">🟢 Verde</button><select id="filtro-efecto" aria-label="Filtrar por efecto"><option value="">Todos los efectos</option><option value="ffi">ffi</option><option value="inseguro">inseguro</option></select><input id="filtro-texto" type="search" placeholder="Buscar función o llamada..."><span class="contador" id="contador-fns">5 de 5</span></div>
+<details class="fn" id="words-split_words-l10" data-riesgo="verde" data-efectos="" data-texto="split_words text.len words.push" open>
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>split_words</code> <span class="fn-summary-text">(L10–L20) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>text: [u8]</code> · <strong>Qué devuelve:</strong> <code>Vec&lt;(u64, u64)&gt;</code></p>
@@ -71,7 +80,7 @@
 <tr><td>19</td><td><code>    words</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>20</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="words-count-l22" open>
+<details class="fn" id="words-count-l22" data-riesgo="verde" data-efectos="" data-texto="count split_words(text).len split_words" open>
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>count</code> <span class="fn-summary-text">(L22–L23) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>text: [u8]</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
@@ -84,7 +93,7 @@
 <tr><td>22</td><td><code>@export(&quot;words_count&quot;)</code></td><td>Exporta una función Blood con un nombre de símbolo C para que programas externos la llamen.</td></tr>
 <tr><td>23</td><td><code>pub fn count(text: [u8]) -&gt; u64 { split_words(text).len() }</code></td><td>Hace visible esta función, tipo o constante fuera de su módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="words-average-l26" open>
+<details class="fn" id="words-average-l26" data-riesgo="verde" data-efectos="" data-texto="average split_words words.len" open>
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>average</code> <span class="fn-summary-text">(L26–L32) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>text: [u8]</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
@@ -102,7 +111,7 @@
 <tr><td>31</td><td><code>    letters / words.len()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>32</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="words-tidy-l35" open>
+<details class="fn" id="words-tidy-l35" data-riesgo="ambar" data-efectos="" data-texto="tidy split_words tidied.len tidied.push tidied.push_bytes std.slice.copy_bytes" open>
 <summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>tidy</code> <span class="fn-summary-text">(L35–L44) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>text: [u8]</code>, <code>mut out: [u8]</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
@@ -126,7 +135,7 @@
 <tr><td>43</td><td><code>    tidied.len()</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>44</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="words-each-l47" open>
+<details class="fn" id="words-each-l47" data-riesgo="rojo" data-efectos="ffi inseguro" data-texto="each split_words visitor.word std.ffi.cfn.raw" open>
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>each</code> <span class="fn-summary-text">(L47–L60) · provides:std.Unsafe, provides:Visitor</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>text: [u8]</code>, <code>visit: std.ffi.CFn&lt;fn(Option&lt;std.ffi.MutPtr&lt;()&gt;&gt;, [u8])&gt;</code>, <code>context: Option&lt;std.ffi.MutPtr&lt;()&gt;&gt;</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -168,4 +177,6 @@
 <li>L51 (<code>each</code>): <code>context: Option&lt;std.ffi.MutPtr&lt;()&gt;&gt;,</code> — <span class="untranslated">sin traducir</span></li>
 <li>L52 (<code>each</code>): <code>) {</code> — <span class="untranslated">sin traducir</span></li>
 </ul>
-</footer></body></html>
+</footer>
+<script>(function(){var r='',ef=document.getElementById('filtro-efecto'),tx=document.getElementById('filtro-texto'),ct=document.getElementById('contador-fns'),btns=document.querySelectorAll('#barra-filtros button[data-riesgo]'),fns=document.querySelectorAll('details.fn');function aplicar(){var e=ef?ef.value:'',q=(tx?tx.value:'').trim().toLowerCase(),v=0;fns.forEach(function(el){var ok=(!r||el.dataset.riesgo===r)&&(!e||(el.dataset.efectos||'').split(' ').indexOf(e)!==-1)&&(!q||(el.dataset.texto||'').indexOf(q)!==-1);el.style.display=ok?'':'none';if(ok)v++;});if(ct)ct.textContent=v+' de '+fns.length;}btns.forEach(function(b){b.addEventListener('click',function(){r=b.dataset.riesgo;btns.forEach(function(x){x.classList.toggle('activo',x===b);});aplicar();});});if(ef)ef.addEventListener('change',aplicar);if(tx)tx.addEventListener('input',aplicar);})();</script>
+</body></html>

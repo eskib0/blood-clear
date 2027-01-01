@@ -32,6 +32,14 @@
     th { color:var(--muted); font-weight:600; }
     .untranslated { color:#ff7b72; font-weight:600; }
     ul { margin:6px 0 10px 20px; padding:0; }
+    .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+    .filtros button, .filtros select, .filtros input {
+      background:#0d1117; color:var(--text); border:1px solid var(--border);
+      border-radius:6px; padding:5px 10px; font-size:0.88em; cursor:pointer;
+    }
+    .filtros button.activo { border-color:var(--accent); color:var(--accent); }
+    .filtros input { cursor:text; min-width:190px; }
+    .contador { margin-left:auto; color:var(--muted); font-size:0.88em; }
     </style>
 </head>
 <body>
@@ -45,7 +53,8 @@
 </header>
 <section>
 <h2>Funciones</h2>
-<details class="fn" id="llm_gateway-ceil_div-l59">
+<div class="card filtros" id="barra-filtros"><button type="button" data-riesgo="" class="activo">Todos</button><button type="button" data-riesgo="rojo">🔴 Rojo</button><button type="button" data-riesgo="ambar">🟡 Ámbar</button><button type="button" data-riesgo="verde">🟢 Verde</button><select id="filtro-efecto" aria-label="Filtrar por efecto"><option value="">Todos los efectos</option><option value="concurrencia">concurrencia</option><option value="consola">consola</option><option value="disco-lectura">disco-lectura</option><option value="inseguro">inseguro</option><option value="red">red</option><option value="reloj">reloj</option></select><input id="filtro-texto" type="search" placeholder="Buscar función o llamada..."><span class="contador" id="contador-fns">37 de 37</span></div>
+<details class="fn" id="llm_gateway-ceil_div-l59" data-riesgo="verde" data-efectos="" data-texto="ceil_div ">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>ceil_div</code> <span class="fn-summary-text">(L59–L59) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>a: u64</code>, <code>b: u64</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
@@ -54,7 +63,7 @@
 <table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
 <tr><td>59</td><td><code>priv fn ceil_div(a: u64, b: u64) -&gt; u64 requires a &gt; 0 &amp;&amp; b &gt; 0 { 1 + (a - 1) / b }</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-plan_from-l61">
+<details class="fn" id="llm_gateway-plan_from-l61" data-riesgo="verde" data-efectos="" data-texto="plan_from ceil_div std.num.min">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>plan_from</code> <span class="fn-summary-text">(L61–L85) · fails:Stop</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>args: Cli</code> · <strong>Qué devuelve:</strong> <code>Plan</code></p>
@@ -92,7 +101,7 @@
 <tr><td>84</td><td><code>    Plan { streams: args.streams, chunks, interval_ns: interval_ms * 1_000_000 }</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>85</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-explain-l88">
+<details class="fn" id="llm_gateway-explain-l88" data-riesgo="verde" data-efectos="" data-texto="explain http.errno_of">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>explain</code> <span class="fn-summary-text">(L88–L95) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>e: std.sys.IoError</code> · <strong>Qué devuelve:</strong> <code>str</code></p>
@@ -110,7 +119,7 @@
 <tr><td>94</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>95</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-check_descriptors-l99">
+<details class="fn" id="llm_gateway-check_descriptors-l99" data-riesgo="rojo" data-efectos="red" data-texto="check_descriptors vec.new_linear vec.drain_with std.sys.net.close_quiet std.sys.net.socket probes.push_linear explain">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>check_descriptors</code> <span class="fn-summary-text">(L99–L110) · needs:std.sys.Net, fails:Stop</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>need: u64</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -140,7 +149,7 @@
 <tr><td>109</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>110</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-exchange-gateway-routes-l115">
+<details class="fn" id="llm_gateway-exchange-gateway-routes-l115" data-riesgo="rojo" data-efectos="red" data-texto="routes b.add_with_plan">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>routes</code> <span class="fn-summary-text">(L115–L119) · layer_service:http.server.Exchange, fails:http.RouteConflict</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>mut b: http.RouterBuilder</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -158,7 +167,7 @@
 <tr><td>118</td><td><code>        b.add_with_plan(http.Method.Get, &quot;/healthz&quot;, ROUTE_HEALTH, http.BodyPlan.Discard)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
 <tr><td>119</td><td><code>    }</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-exchange-gateway-handle-l122">
+<details class="fn" id="llm_gateway-exchange-gateway-handle-l122" data-riesgo="rojo" data-efectos="red" data-texto="handle http.server.outcome.reply http.response.text http.response.status">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>handle</code> <span class="fn-summary-text">(L122–L128) · layer_service:http.server.Exchange</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>meta: http.server.RequestMeta</code>, <code>mut _req: http.Request</code>, <code>_body: http.server.CompletedBody</code> · <strong>Qué devuelve:</strong> <code>http.server.Outcome</code></p>
@@ -179,7 +188,7 @@
 <tr><td>127</td><td><code>        }</code></td><td>—</td></tr>
 <tr><td>128</td><td><code>    }</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-workerhandler-gateway-handle-l133">
+<details class="fn" id="llm_gateway-workerhandler-gateway-handle-l133" data-riesgo="rojo" data-efectos="red" data-texto="handle upstream_request http.server.outcome.reply http.response.status">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>handle</code> <span class="fn-summary-text">(L133–L140) · layer_service:http.server.WorkerHandler</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>meta: http.server.RequestMeta</code>, <code>mut req: http.Request</code>, <code>_body: http.server.CompletedBody</code> · <strong>Qué devuelve:</strong> <code>http.server.Outcome</code></p>
@@ -201,7 +210,7 @@
 <tr><td>139</td><td><code>        }</code></td><td>—</td></tr>
 <tr><td>140</td><td><code>    }</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-upstream_request-l144">
+<details class="fn" id="llm_gateway-upstream_request-l144" data-riesgo="rojo" data-efectos="red" data-texto="upstream_request std.bytes.to_str req.body_bytes http.clientrequest.post(&quot;$origin/v1/chat/completions&quot;).with_json_body http.clientrequest.post req.query query.is_empty http.clientrequest.get req.header out.with_header out.with_timeout http.clienttimeout.streaming">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>upstream_request</code> <span class="fn-summary-text">(L144–L162) · fails:http.InvalidHeader, fails:std.Malformed</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>origin: str</code>, <code>route: u32</code>, <code>req: http.Request</code> · <strong>Qué devuelve:</strong> <code>http.ClientRequest</code></p>
@@ -243,7 +252,7 @@
 <tr><td>161</td><td><code>    out.with_timeout(http.ClientTimeout.streaming())</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>162</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-resolve_workers-l166">
+<details class="fn" id="llm_gateway-resolve_workers-l166" data-riesgo="ambar" data-efectos="concurrencia" data-texto="resolve_workers http.server.workerpool.max_workers std.tasks.tasks.carrier_limit std.num.min">
 <summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>resolve_workers</code> <span class="fn-summary-text">(L166–L182) · needs:std.tasks.Tasks, fails:Stop</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>wanted: u64</code>, <code>blocking: u64</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
@@ -275,7 +284,7 @@
 <tr><td>181</td><td><code>    workers</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>182</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-open_pool-l184">
+<details class="fn" id="llm_gateway-open_pool-l184" data-riesgo="ambar" data-efectos="concurrencia" data-texto="open_pool http.server.workerpool.new">
 <summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>open_pool</code> <span class="fn-summary-text">(L184–L192) · needs:std.tasks.Tasks, fails:Stop</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>streams: u64</code>, <code>workers: u64</code> · <strong>Qué devuelve:</strong> <code>http.server.WorkerPool</code></p>
@@ -297,7 +306,7 @@
 <tr><td>191</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>192</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-bind_gateway-l194">
+<details class="fn" id="llm_gateway-bind_gateway-l194" data-riesgo="rojo" data-efectos="red" data-texto="bind_gateway http.server.boundserver.bind explain e.with_path">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>bind_gateway</code> <span class="fn-summary-text">(L194–L200) · needs:std.sys.Net, fails:Stop</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>port: u16</code>, <code>streams: u64</code> · <strong>Qué devuelve:</strong> <code>(http.server.BoundServer, http.server.Handle)</code></p>
@@ -319,7 +328,7 @@
 <tr><td>199</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>200</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-run_gateway-l203">
+<details class="fn" id="llm_gateway-run_gateway-l203" data-riesgo="rojo" data-efectos="concurrencia disco-lectura inseguro red reloj" data-texto="run_gateway http.client.clientreactorconfig.default().with_allow_http(true).with_allow_private_ips http.client.clientreactorconfig.default().with_allow_http http.client.clientreactorconfig.default workerhandler.gateway pool.run pool.close http.server.workerlane.frompool http.server.pipelane.live srv.run workers.join_ok fault.len">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>run_gateway</code> <span class="fn-summary-text">(L203–L232) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+12)</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>srv: http.server.BoundServer</code>, <code>pool: http.server.WorkerPool</code>, <code>origin: str</code>, <code>streams: u64</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -385,7 +394,7 @@
 <tr><td>231</td><td><code>    if fault.len() &gt; 0 { fail Stop { message: &quot;the gateway stopped: $fault&quot; } }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
 <tr><td>232</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-step-l244">
+<details class="fn" id="llm_gateway-step-l244" data-riesgo="verde" data-efectos="" data-texto="step e.is_interrupted step.failed explain">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>Step</code> <span class="fn-summary-text">(L244–L246) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>e: std.sys.IoError</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
@@ -400,7 +409,7 @@
 <tr><td>245</td><td><code>    if e.kind is std.sys.IoKind.WouldBlock || e.is_interrupted() { Step.Blocked } else { Step.Failed(explain(e)) }</code></td><td>Comprueba si un valor encaja con una variante o patrón (como `.Some(x)`) y extrae su contenido. · Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
 <tr><td>246</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-conn-l256">
+<details class="fn" id="llm_gateway-conn-l256" data-riesgo="rojo" data-efectos="red" data-texto="conn std.sys.net.recv_upto step.of_error">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>Conn</code> <span class="fn-summary-text">(L256–L261) · needs:std.sys.Net</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>mut c: Conn</code>, <code>fd: std.os.Fd</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
@@ -419,7 +428,7 @@
 <tr><td>260</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>261</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-conn-l264">
+<details class="fn" id="llm_gateway-conn-l264" data-riesgo="rojo" data-efectos="red" data-texto="conn c.tx.len std.sys.net.send_from step.of_error c.tx.clear">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>Conn</code> <span class="fn-summary-text">(L264–L274) · needs:std.sys.Net</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>mut c: Conn</code>, <code>fd: std.os.Fd</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
@@ -445,7 +454,7 @@
 <tr><td>273</td><td><code>    Step.Done</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>274</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-has_head-l276">
+<details class="fn" id="llm_gateway-has_head-l276" data-riesgo="verde" data-efectos="" data-texto="has_head std.bytes.find rx.len">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>has_head</code> <span class="fn-summary-text">(L276–L278) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>rx: [u8]</code> · <strong>Qué devuelve:</strong> <code>bool</code></p>
@@ -459,7 +468,7 @@
 <tr><td>277</td><td><code>    std.bytes.find(rx, 0, rx.len(), b&quot;\r\n\r\n&quot;) &lt; rx.len()</code></td><td>`std.bytes.find`: Busca una subsecuencia de bytes dentro de otra.</td></tr>
 <tr><td>278</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-watch-l281">
+<details class="fn" id="llm_gateway-watch-l281" data-riesgo="rojo" data-efectos="red" data-texto="watch std.sys.poll.modify_fd fd.borrow">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>watch</code> <span class="fn-summary-text">(L281–L287) · needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>slot: u64</code>, <code>interest: std.sys.Interest</code>, <code>fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -480,7 +489,7 @@
 <tr><td>286</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>287</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-adopt-l290">
+<details class="fn" id="llm_gateway-adopt-l290" data-riesgo="rojo" data-efectos="red" data-texto="adopt fds.len_linear fds.push_linear std.sys.poll.register_fd held.borrow">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>adopt</code> <span class="fn-summary-text">(L290–L298) · needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>fd: std.os.Fd</code>, <code>interest: std.sys.Interest</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -505,7 +514,7 @@
 <tr><td>297</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>298</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-drop_fd-l300">
+<details class="fn" id="llm_gateway-drop_fd-l300" data-riesgo="rojo" data-efectos="red" data-texto="drop_fd std.mem.replace std.sys.poll.deregister_fd fd.borrow std.sys.net.close_quiet">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>drop_fd</code> <span class="fn-summary-text">(L300–L306) · needs:std.sys.Net, needs:std.sys.Poll</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>slot: u64</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -528,7 +537,7 @@
 <tr><td>305</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>306</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-close_all-l308">
+<details class="fn" id="llm_gateway-close_all-l308" data-riesgo="rojo" data-efectos="red" data-texto="close_all vec.drain_with std.sys.net.close_quiet">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>close_all</code> <span class="fn-summary-text">(L308–L312) · needs:std.sys.Net</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -546,7 +555,7 @@
 <tr><td>311</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>312</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-token_event-l327">
+<details class="fn" id="llm_gateway-token_event-l327" data-riesgo="verde" data-efectos="" data-texto="token_event ">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>token_event</code> <span class="fn-summary-text">(L327–L327) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>k: u64</code> · <strong>Qué devuelve:</strong> <code>str</code></p>
@@ -555,7 +564,7 @@
 <table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
 <tr><td>327</td><td><code>priv fn token_event(k: u64) -&gt; str { &quot;data: tok-$k\n\n&quot; }</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-reply-l330">
+<details class="fn" id="llm_gateway-reply-l330" data-riesgo="ambar" data-efectos="" data-texto="reply token_event r.io.tx.push_str std.text.fmt_hex_u64 event.len">
 <summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>Reply</code> <span class="fn-summary-text">(L330–L335) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>mut r: Reply</code>, <code>chunks: u64</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -574,7 +583,7 @@
 <tr><td>334</td><td><code>    if r.next == chunks { r.io.tx.push_str(&quot;0\r\n\r\n&quot;) }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
 <tr><td>335</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-pump-l338">
+<details class="fn" id="llm_gateway-pump-l338" data-riesgo="rojo" data-efectos="red" data-texto="pump replies[slot].io.flush step.failed drop_fd std.sys.interest.of watch readable.with">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>pump</code> <span class="fn-summary-text">(L338–L352) · needs:std.sys.Net, needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>slot: u64</code>, <code>chunks: u64</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut replies: Vec&lt;Reply&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -608,7 +617,7 @@
 <tr><td>351</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>352</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-accept_all-l354">
+<details class="fn" id="llm_gateway-accept_all-l354" data-riesgo="rojo" data-efectos="red" data-texto="accept_all std.sys.net.accept_nonblocking e.is_interrupted replies.push adopt std.sys.interest.of">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>accept_all</code> <span class="fn-summary-text">(L354–L368) · needs:std.sys.Net, needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>listener: std.os.Fd</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut replies: Vec&lt;Reply&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -641,7 +650,7 @@
 <tr><td>367</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>368</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-run_upstream-l371">
+<details class="fn" id="llm_gateway-run_upstream-l371" data-riesgo="rojo" data-efectos="red reloj" data-texto="run_upstream std.sys.net.set_nonblocking std.sys.poll.open std.sys.poll.close std.sys.poll.register_fd listener.borrow std.sys.interest.of vec.new_linear close_all std.sys.timerheap.new stop.load std.sys.clock.now timers.pop_due replies[slot].push_token pump timers.set timers.next std.num.min std.sys.poll.wait events.len accept_all replies[slot].io.fill has_head replies[slot].io.rx.view_of replies[slot].io.tx.push_str step.failed drop_fd">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>run_upstream</code> <span class="fn-summary-text">(L371–L421) · needs:std.sys.Net, needs:std.sys.Poll, needs:std.sys.Clock (+1)</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>listener: std.os.Fd</code>, <code>plan: Plan</code>, <code>stop: std.sync.Atomic&lt;bool&gt;</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -730,7 +739,7 @@
 <tr><td>420</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>421</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-report-l450">
+<details class="fn" id="llm_gateway-report-l450" data-riesgo="verde" data-efectos="" data-texto="report ">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>Report</code> <span class="fn-summary-text">(L450–L450) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>r: Report</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
@@ -739,7 +748,7 @@
 <table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
 <tr><td>450</td><td><code>priv fn Report.settled(r: Report) -&gt; u64 { r.completed + r.errors + r.premature }</code></td><td>Restringe esta función, servicio o capa al uso interno del propio módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-report-l452">
+<details class="fn" id="llm_gateway-report-l452" data-riesgo="ambar" data-efectos="" data-texto="report r.first_error.len message.clone">
 <summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>Report</code> <span class="fn-summary-text">(L452–L454) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>mut r: Report</code>, <code>message: str</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -753,7 +762,7 @@
 <tr><td>453</td><td><code>    if r.first_error.len() == 0 { r.first_error = message.clone() }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
 <tr><td>454</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-report-l458">
+<details class="fn" id="llm_gateway-report-l458" data-riesgo="ambar" data-efectos="" data-texto="report http.parse_reply r.note rx.len std.bytes.eq reply.body.view_of reply.body.len want.len">
 <summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>Report</code> <span class="fn-summary-text">(L458–L472) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>mut r: Report</code>, <code>id: u64</code>, <code>rx: [u8]</code>, <code>want: str</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -784,7 +793,7 @@
 <tr><td>471</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>472</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-stream-l475">
+<details class="fn" id="llm_gateway-stream-l475" data-riesgo="rojo" data-efectos="red" data-texto="stream std.sys.net.connect_finish step.failed explain s.io.flush s.io.fill std.bytes.starts_with s.io.rx.view_of has_head">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>Stream</code> <span class="fn-summary-text">(L475–L487) · needs:std.sys.Net</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>mut s: Stream</code>, <code>fd: std.os.Fd</code> · <strong>Qué devuelve:</strong> <code>Step</code></p>
@@ -816,7 +825,7 @@
 <tr><td>486</td><td><code>    got</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>487</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-dial-l490">
+<details class="fn" id="llm_gateway-dial-l490" data-riesgo="rojo" data-efectos="red" data-texto="dial std.sys.net.connect_start std.sys.socketaddr.localhost io.tx.push_str streams.len streams.push adopt std.sys.interest.of">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>dial</code> <span class="fn-summary-text">(L490–L502) · needs:std.sys.Net, needs:std.sys.Poll, fails:std.sys.IoError</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>port: u16</code>, <code>mut fds: Vec&lt;Option&lt;std.os.Fd&gt;&gt;</code>, <code>mut streams: Vec&lt;Stream&gt;</code>, <code>mut poller: std.sys.Poller</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -849,7 +858,7 @@
 <tr><td>501</td><td><code>    adopt(move fd, std.sys.Interest.of(.Writable), mut fds, mut poller)?</code></td><td>Propaga o captura errores tipados (`fails`) sin ocultarlos. · Transfiere la propiedad (ownership) de un recurso o descriptor sin copiarlo. · Permite modificar el contenido de una variable o parámetro en memoria local.</td></tr>
 <tr><td>502</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-drive-l505">
+<details class="fn" id="llm_gateway-drive-l505" data-riesgo="rojo" data-efectos="red reloj" data-texto="drive std.sys.poll.open std.sys.poll.close vec.new_linear close_all want.push token_event std.sys.clock.now report.settled report.note streams.len dial std.sys.poll.wait events.len streams[id].advance watch std.sys.interest.of std.num.max report.judge streams[id].io.rx.view_of step.failed drop_fd">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>drive</code> <span class="fn-summary-text">(L505–L563) · needs:std.sys.Net, needs:std.sys.Poll, needs:std.sys.Clock (+1)</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>port: u16</code>, <code>plan: Plan</code> · <strong>Qué devuelve:</strong> <code>Report</code></p>
@@ -941,7 +950,7 @@
 <tr><td>562</td><td><code>    report</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>563</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-self_test-l568">
+<details class="fn" id="llm_gateway-self_test-l568" data-riesgo="rojo" data-efectos="concurrencia consola disco-lectura red reloj" data-texto="self_test check_descriptors http.client.hostlookup.prewarm open_pool pool.release std.sys.net.listen std.sys.socketaddr.localhost explain std.sys.net.close_quiet std.sys.net.local_port bind_gateway handle.release srv.port std.sync.atomic.new run_upstream handle.shutdown drive run_gateway driver.join_ok stop.store upstream.join_ok gateway_fault.len upstream_fault.len line.push std.sys.stdio.eprintln report.first_error.len std.sys.stdio.write_out">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>self_test</code> <span class="fn-summary-text">(L568–L627) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+6)</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>plan: Plan</code>, <code>workers: u64</code> · <strong>Qué devuelve:</strong> <code>u8</code></p>
@@ -1044,7 +1053,7 @@
 <tr><td>626</td><td><code>    if passed { 0 } else { 1 }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
 <tr><td>627</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-serve-l630">
+<details class="fn" id="llm_gateway-serve-l630" data-riesgo="rojo" data-efectos="concurrencia consola disco-lectura red reloj" data-texto="serve args.upstream.clone given.len http.parse_url check_descriptors http.client.hostlookup.prewarm url.host.clone open_pool pool.release bind_gateway handle.release http.origin std.sys.stdio.eprintln srv.port run_gateway">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>serve</code> <span class="fn-summary-text">(L630–L652) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+6)</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>args: Cli</code>, <code>workers: u64</code> · <strong>Qué devuelve:</strong> <code>u8</code></p>
@@ -1100,7 +1109,7 @@
 <tr><td>651</td><td><code>    0</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>652</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-run-l654">
+<details class="fn" id="llm_gateway-run-l654" data-riesgo="rojo" data-efectos="concurrencia consola disco-lectura red reloj" data-texto="run resolve_workers http.client.hostlookup.cached serve self_test plan_from">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>run</code> <span class="fn-summary-text">(L654–L673) · needs:http.client.HostLookup, needs:std.sys.Net, needs:std.sys.Poll (+7)</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>args: Cli</code> · <strong>Qué devuelve:</strong> <code>u8</code></p>
@@ -1145,7 +1154,7 @@
 <tr><td>672</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>673</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-main-l675">
+<details class="fn" id="llm_gateway-main-l675" data-riesgo="rojo" data-efectos="concurrencia consola red" data-texto="main cli.try_parse_env_as cli.report run std.sys.stdio.eprintln">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>main</code> <span class="fn-summary-text">(L675–L685) · needs:std.sys.Host, provides:http.client.HostLookup.Dns, provides:std.tasks.Tasks.Live</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> ninguno · <strong>Qué devuelve:</strong> <code>u8</code></p>
@@ -1173,7 +1182,7 @@
 <tr><td>684</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>685</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-test_cli-l687">
+<details class="fn" id="llm_gateway-test_cli-l687" data-riesgo="verde" data-efectos="" data-texto="test_cli ">
 <summary><span class="badge badge-verde">🟢 VERDE</span> <code>test_cli</code> <span class="fn-summary-text">(L687–L699) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>duration_ms: u64</code>, <code>chunks: Option&lt;u64&gt;</code>, <code>interval_ms: Option&lt;u64&gt;</code> · <strong>Qué devuelve:</strong> <code>Cli</code></p>
@@ -1194,7 +1203,7 @@
 <tr><td>698</td><td><code>    }</code></td><td>—</td></tr>
 <tr><td>699</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="llm_gateway-test_request-l732">
+<details class="fn" id="llm_gateway-test_request-l732" data-riesgo="rojo" data-efectos="" data-texto="test_request std.bytes.bytes.with_capacity raw.len rx.push_str http.next_request rx.view_of rx.len http.request.from_wire upstream_request">
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>test_request</code> <span class="fn-summary-text">(L732–L744) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>route: u32</code>, <code>raw: str</code> · <strong>Qué devuelve:</strong> <code>Option&lt;http.ClientRequest&gt;</code></p>
@@ -1346,4 +1355,6 @@
 <li>L740 (<code>test_request</code>): <code>res</code> — <span class="untranslated">sin traducir</span></li>
 <li>L742 (<code>test_request</code>): <code>_ =&gt; .None,</code> — <span class="untranslated">sin traducir</span></li>
 </ul>
-</footer></body></html>
+</footer>
+<script>(function(){var r='',ef=document.getElementById('filtro-efecto'),tx=document.getElementById('filtro-texto'),ct=document.getElementById('contador-fns'),btns=document.querySelectorAll('#barra-filtros button[data-riesgo]'),fns=document.querySelectorAll('details.fn');function aplicar(){var e=ef?ef.value:'',q=(tx?tx.value:'').trim().toLowerCase(),v=0;fns.forEach(function(el){var ok=(!r||el.dataset.riesgo===r)&&(!e||(el.dataset.efectos||'').split(' ').indexOf(e)!==-1)&&(!q||(el.dataset.texto||'').indexOf(q)!==-1);el.style.display=ok?'':'none';if(ok)v++;});if(ct)ct.textContent=v+' de '+fns.length;}btns.forEach(function(b){b.addEventListener('click',function(){r=b.dataset.riesgo;btns.forEach(function(x){x.classList.toggle('activo',x===b);});aplicar();});});if(ef)ef.addEventListener('change',aplicar);if(tx)tx.addEventListener('input',aplicar);})();</script>
+</body></html>

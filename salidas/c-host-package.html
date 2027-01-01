@@ -32,6 +32,14 @@
     th { color:var(--muted); font-weight:600; }
     .untranslated { color:#ff7b72; font-weight:600; }
     ul { margin:6px 0 10px 20px; padding:0; }
+    .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+    .filtros button, .filtros select, .filtros input {
+      background:#0d1117; color:var(--text); border:1px solid var(--border);
+      border-radius:6px; padding:5px 10px; font-size:0.88em; cursor:pointer;
+    }
+    .filtros button.activo { border-color:var(--accent); color:var(--accent); }
+    .filtros input { cursor:text; min-width:190px; }
+    .contador { margin-left:auto; color:var(--muted); font-size:0.88em; }
     </style>
 </head>
 <body>
@@ -49,4 +57,5 @@
 </section>
 <footer class="card"><h2>Cierre y cobertura</h2>
 <p>sin huecos</p>
-</footer></body></html>
+</footer>
+</body></html>

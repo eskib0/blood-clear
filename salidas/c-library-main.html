@@ -32,6 +32,14 @@
     th { color:var(--muted); font-weight:600; }
     .untranslated { color:#ff7b72; font-weight:600; }
     ul { margin:6px 0 10px 20px; padding:0; }
+    .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+    .filtros button, .filtros select, .filtros input {
+      background:#0d1117; color:var(--text); border:1px solid var(--border);
+      border-radius:6px; padding:5px 10px; font-size:0.88em; cursor:pointer;
+    }
+    .filtros button.activo { border-color:var(--accent); color:var(--accent); }
+    .filtros input { cursor:text; min-width:190px; }
+    .contador { margin-left:auto; color:var(--muted); font-size:0.88em; }
     </style>
 </head>
 <body>
@@ -49,7 +57,8 @@
 </ul></section>
 <section>
 <h2>Funciones</h2>
-<details class="fn" id="stats-count_above-l16" open>
+<div class="card filtros" id="barra-filtros"><button type="button" data-riesgo="" class="activo">Todos</button><button type="button" data-riesgo="rojo">🔴 Rojo</button><button type="button" data-riesgo="ambar">🟡 Ámbar</button><button type="button" data-riesgo="verde">🟢 Verde</button><select id="filtro-efecto" aria-label="Filtrar por efecto"><option value="">Todos los efectos</option><option value="consola">consola</option><option value="ffi">ffi</option></select><input id="filtro-texto" type="search" placeholder="Buscar función o llamada..."><span class="contador" id="contador-fns">3 de 3</span></div>
+<details class="fn" id="stats-count_above-l16" data-riesgo="ambar" data-efectos="" data-texto="count_above " open>
 <summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>count_above</code> <span class="fn-summary-text">(L16–L18) · sin efectos declarados</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>x: f64</code>, <code>mut a: Above</code> · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -60,7 +69,7 @@
 <tr><td>17</td><td><code>    if x &gt; a.limit { a.count += 1 }</code></td><td>Ejecuta un bloque u otro según si se cumple una condición.</td></tr>
 <tr><td>18</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="stats-above_mean-l20" open>
+<details class="fn" id="stats-above_mean-l20" data-riesgo="rojo" data-efectos="ffi" data-texto="above_mean stats.mean stats.each" open>
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>above_mean</code> <span class="fn-summary-text">(L20–L24) · needs:Stats</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> <code>xs: [f64]</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
@@ -78,7 +87,7 @@
 <tr><td>23</td><td><code>    a.count</code></td><td><span class="untranslated">sin traducir</span></td></tr>
 <tr><td>24</td><td><code>}</code></td><td>—</td></tr>
 </tbody></table></div></details>
-<details class="fn" id="stats-main-l27" open>
+<details class="fn" id="stats-main-l27" data-riesgo="rojo" data-efectos="consola ffi" data-texto="main std.sys.stdio.write_out stats.mean above_mean xs.len" open>
 <summary><span class="badge badge-rojo">🔴 ROJO</span> <code>main</code> <span class="fn-summary-text">(L27–L32) · needs:std.sys.Stdio, fails:std.sys.IoError, provides:Stats</span></summary>
 <div class="fn-body">
 <p><strong>Qué entra:</strong> ninguno · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
@@ -106,4 +115,6 @@
 <h3>Líneas sin traducir (1)</h3><ul>
 <li>L23 (<code>above_mean</code>): <code>a.count</code> — <span class="untranslated">sin traducir</span></li>
 </ul>
-</footer></body></html>
+</footer>
+<script>(function(){var r='',ef=document.getElementById('filtro-efecto'),tx=document.getElementById('filtro-texto'),ct=document.getElementById('contador-fns'),btns=document.querySelectorAll('#barra-filtros button[data-riesgo]'),fns=document.querySelectorAll('details.fn');function aplicar(){var e=ef?ef.value:'',q=(tx?tx.value:'').trim().toLowerCase(),v=0;fns.forEach(function(el){var ok=(!r||el.dataset.riesgo===r)&&(!e||(el.dataset.efectos||'').split(' ').indexOf(e)!==-1)&&(!q||(el.dataset.texto||'').indexOf(q)!==-1);el.style.display=ok?'':'none';if(ok)v++;});if(ct)ct.textContent=v+' de '+fns.length;}btns.forEach(function(b){b.addEventListener('click',function(){r=b.dataset.riesgo;btns.forEach(function(x){x.classList.toggle('activo',x===b);});aplicar();});});if(ef)ef.addEventListener('change',aplicar);if(tx)tx.addEventListener('input',aplicar);})();</script>
+</body></html>

@@ -16,7 +16,7 @@ La IA escribe el código en [Blood](https://github.com/anomalyco/blood). Blood C
 - No sustituye tu revisión. La hace posible.
 
 ## Estado
-Fase 0 — cimientos. Hoja de ruta en `hoja-de-ruta.md`.
+Fases 0–5 completadas y verificadas en local (RTX 5060 · 8 GB VRAM, 22/22 tests OK). Hoja de ruta en `hoja-de-ruta.md` e informe de prueba real en `pruebas_fase5/INFORME_PRUEBA_REAL_RTX5060.md`.
 
 ## Licencia
 MIT.

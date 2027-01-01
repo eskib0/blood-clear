@@ -1,0 +1,16 @@
+namespace web_saludo
+
+fn doble_visitas(n: u64) -> u64 { n + n }
+
+fn acumular(x: u64, mut total: u64) -> u64 {
+    total = total + x
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("<h1>Hola desde Blood Clear</h1>\n")?
+}
+
+test "doble_visitas duplica el numero de visitas" {
+    assert doble_visitas(3) == 6
+}

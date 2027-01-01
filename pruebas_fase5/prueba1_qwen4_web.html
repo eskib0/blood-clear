@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Clear — pruebas_fase5/prueba1_qwen4_web.blood</title>
+<style>
+    :root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+            --verde:#2ea043; --ambar:#d29922; --rojo:#f85149; --accent:#58a6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--bg); color:var(--text);
+           font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; max-width:1120px; margin-inline:auto; }
+    h1,h2,h3 { margin:0 0 12px; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#1f2630; padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+    .meta { display:flex; flex-wrap:wrap; gap:14px; color:var(--muted); font-size:0.92em; margin-bottom:10px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:0.82em; }
+    .badge-verde { background:rgba(46,160,67,.18); color:#56d364; border:1px solid rgba(46,160,67,.45); }
+    .badge-ambar { background:rgba(210,153,34,.18); color:#e3b341; border:1px solid rgba(210,153,34,.45); }
+    .badge-rojo { background:rgba(248,81,73,.18); color:#ff7b72; border:1px solid rgba(248,81,73,.45); }
+    .badge-none { background:#21262d; color:var(--muted); border:1px solid var(--border); }
+    details.fn { background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+    details.fn > summary { cursor:pointer; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; list-style:none; }
+    details.fn > summary::-webkit-details-marker { display:none; }
+    details.fn[open] > summary { border-bottom:1px solid var(--border); }
+    .fn-body { padding:14px 16px; }
+    .fn-summary-text { color:var(--muted); font-size:0.9em; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.9em; }
+    th,td { border-top:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .untranslated { color:#ff7b72; font-weight:600; }
+    ul { margin:6px 0 10px 20px; padding:0; }
+    .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+    .filtros button, .filtros select, .filtros input {
+      background:#0d1117; color:var(--text); border:1px solid var(--border);
+      border-radius:6px; padding:5px 10px; font-size:0.88em; cursor:pointer;
+    }
+    .filtros button.activo { border-color:var(--accent); color:var(--accent); }
+    .filtros input { cursor:text; min-width:190px; }
+    .contador { margin-left:auto; color:var(--muted); font-size:0.88em; }
+    </style>
+</head>
+<body>
+<header class="card">
+<h1>Blood Clear — <code>pruebas_fase5/prueba1_qwen4_web.blood</code></h1>
+<div class="meta">
+<span><strong>Namespace:</strong> <code>web_saludo</code></span>
+<span><strong>Commit Blood:</strong> <code>c69945215f9fbb186d4158ba7a0a7e5def9183d8</code></span>
+</div>
+<p><strong>Resumen:</strong> 3 función(es), 0 servicio(s) externo(s) · Efectos: <code>std.sys.Stdio, std.sys.IoError</code> · Riesgo máximo: <span class="badge badge-ambar">🟡 ÁMBAR</span></p>
+</header>
+<section>
+<h2>Funciones</h2>
+<div class="card filtros" id="barra-filtros"><button type="button" data-riesgo="" class="activo">Todos</button><button type="button" data-riesgo="rojo">🔴 Rojo</button><button type="button" data-riesgo="ambar">🟡 Ámbar</button><button type="button" data-riesgo="verde">🟢 Verde</button><select id="filtro-efecto" aria-label="Filtrar por efecto"><option value="">Todos los efectos</option><option value="consola">consola</option></select><input id="filtro-texto" type="search" placeholder="Buscar función o llamada..."><span class="contador" id="contador-fns">3 de 3</span></div>
+<details class="fn" id="web_saludo-doble_visitas-l3" data-riesgo="verde" data-efectos="" data-texto="doble_visitas " open>
+<summary><span class="badge badge-verde">🟢 VERDE</span> <code>doble_visitas</code> <span class="fn-summary-text">(L3–L3) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>n: u64</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong> ninguna llamada</p>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>3</td><td><code>fn doble_visitas(n: u64) -&gt; u64 { n + n }</code></td><td>Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="web_saludo-acumular-l5" data-riesgo="ambar" data-efectos="" data-texto="acumular " open>
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>acumular</code> <span class="fn-summary-text">(L5–L8) · sin efectos declarados</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> <code>x: u64</code>, <code>mut total: u64</code> · <strong>Qué devuelve:</strong> <code>u64</code></p>
+<p><strong>Efectos declarados:</strong> ninguno</p>
+<p><strong>A quién llama:</strong> ninguna llamada</p>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>5</td><td><code>fn acumular(x: u64, mut total: u64) -&gt; u64 {</code></td><td>Permite modificar el contenido de una variable o parámetro en memoria local. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>6</td><td><code>    total = total + x</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>7</td><td><code>    total</code></td><td><span class="untranslated">sin traducir</span></td></tr>
+<tr><td>8</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+<details class="fn" id="web_saludo-main-l10" data-riesgo="ambar" data-efectos="consola" data-texto="main std.sys.stdio.write_out" open>
+<summary><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>main</code> <span class="fn-summary-text">(L10–L12) · needs:std.sys.Stdio, fails:std.sys.IoError</span></summary>
+<div class="fn-body">
+<p><strong>Qué entra:</strong> ninguno · <strong>Qué devuelve:</strong> nada (<code>null</code>)</p>
+<p><strong>Efectos declarados:</strong></p><ul>
+<li><span class="badge badge-ambar">🟡 ÁMBAR</span> <code>needs:std.sys.Stdio</code> — Permite leer o escribir texto en la entrada/salida estándar de la consola.</li>
+<li><span class="badge badge-verde">🟢 VERDE</span> <code>fails:std.sys.IoError</code> — Error tipado de entrada/salida del sistema operativo (consola, archivo o socket).</li>
+</ul>
+<p><strong>A quién llama:</strong></p><ul>
+<li><code>std.sys.Stdio.write_out</code> <span class="badge badge-ambar">🟡 ÁMBAR</span> — Escribe texto en la salida estándar (consola).</li>
+</ul>
+<table><thead><tr><th>Línea</th><th>Código Blood</th><th>Explicación en castellano</th></tr></thead><tbody>
+<tr><td>10</td><td><code>pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {</code></td><td>`std.sys.IoError`: Error tipado de entrada/salida del sistema operativo (consola, archivo o socket). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · Declara los servicios externos (red, reloj, consola, etc.) que esta función necesita para ejecutarse. · Declara los errores tipados que esta función puede devolver si algo sale mal. · Hace visible esta función, tipo o constante fuera de su módulo. · Define una función: qué datos recibe, qué hace y qué devuelve.</td></tr>
+<tr><td>11</td><td><code>    std.sys.Stdio.write_out(&quot;&lt;h1&gt;Hola desde Blood Clear&lt;/h1&gt;\n&quot;)?</code></td><td>`std.sys.Stdio.write_out`: Escribe texto en la salida estándar (consola). · `std.sys.Stdio`: Permite leer o escribir texto en la entrada/salida estándar de la consola. · Propaga o captura errores tipados (`fails`) sin ocultarlos.</td></tr>
+<tr><td>12</td><td><code>}</code></td><td>—</td></tr>
+</tbody></table></div></details>
+</section>
+<footer class="card"><h2>Cierre y cobertura</h2>
+<h3>Líneas sin traducir (2)</h3><ul>
+<li>L6 (<code>acumular</code>): <code>total = total + x</code> — <span class="untranslated">sin traducir</span></li>
+<li>L7 (<code>acumular</code>): <code>total</code> — <span class="untranslated">sin traducir</span></li>
+</ul>
+</footer>
+<script>(function(){var r='',ef=document.getElementById('filtro-efecto'),tx=document.getElementById('filtro-texto'),ct=document.getElementById('contador-fns'),btns=document.querySelectorAll('#barra-filtros button[data-riesgo]'),fns=document.querySelectorAll('details.fn');function aplicar(){var e=ef?ef.value:'',q=(tx?tx.value:'').trim().toLowerCase(),v=0;fns.forEach(function(el){var ok=(!r||el.dataset.riesgo===r)&&(!e||(el.dataset.efectos||'').split(' ').indexOf(e)!==-1)&&(!q||(el.dataset.texto||'').indexOf(q)!==-1);el.style.display=ok?'':'none';if(ok)v++;});if(ct)ct.textContent=v+' de '+fns.length;}btns.forEach(function(b){b.addEventListener('click',function(){r=b.dataset.riesgo;btns.forEach(function(x){x.classList.toggle('activo',x===b);});aplicar();});});if(ef)ef.addEventListener('change',aplicar);if(tx)tx.addEventListener('input',aplicar);})();</script>
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "blood_repo": "anomalyco/blood",
+  "blood_branch": "dev",
+  "blood_commit_sha": "c69945215f9fbb186d4158ba7a0a7e5def9183d8",
+  "blood_version_seen": "0.0.30",
+  "pinned_on": "2027-01-01",
+  "note": "Diccionario y ejemplos validados contra este commit exacto. Al actualizar Blood, actualizar este fichero y revisar solo las entradas afectadas."
+}
